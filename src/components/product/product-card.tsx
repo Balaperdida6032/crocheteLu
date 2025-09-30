@@ -36,7 +36,6 @@ export function ProductCard({
   return (
     <article className="group flex flex-col overflow-hidden rounded-[28px] border border-border bg-card/60 p-4 shadow transition-shadow hover:shadow-lg">
       <div className="relative h-40 w-full overflow-hidden rounded-3xl bg-muted">
-        <ProductLikeButton initialLiked={isLiked} productId={productId} redirectTo={likeRedirectTo} />
         {hasImage ? (
           <Image alt={title} fill className="object-cover transition-transform group-hover:scale-[1.02]" src={imageUrl!} />
         ) : (
@@ -44,6 +43,11 @@ export function ProductCard({
             Imagen del producto
           </div>
         )}
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-end p-3">
+          <div className="pointer-events-auto">
+            <ProductLikeButton initialLiked={isLiked} productId={productId} redirectTo={likeRedirectTo} />
+          </div>
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-3 px-1 pb-1 pt-4">
         <div className="flex items-start justify-between gap-4">

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
@@ -101,7 +101,7 @@ export function ProfileForm({ email, initialDisplayName, initialBio, initialAvat
 
   return (
     <form
-      className={`space-y-8 transition-transform duration-500 ${isEditing ? "animate-float-soft" : ""}`}
+      className="space-y-8"
       onSubmit={handleSubmit}
     >
       <div className="flex justify-end">
@@ -210,3 +210,4 @@ export function ProfileForm({ email, initialDisplayName, initialBio, initialAvat
     </form>
   );
 }
+

@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import { createClientSupabase } from "@/lib/supabase/client";
 
 const GOOGLE_PROVIDER = "google";
-const HOME_REDIRECT = "/";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,6 +21,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const oauthErrorMessage = searchParams.get("error");
+  const activeErrorMessage = errorMessage ?? oauthErrorMessage;
 
   const handleEmailLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -49,12 +50,16 @@ export default function LoginPage() {
 
     const supabase = createClientSupabase();
     const origin = window.location.origin;
-    const callbackUrl = new URL(HOME_REDIRECT, origin).toString();
+    const callbackUrl = new URL("/auth/callback", origin);
+
+    if (redirectTo) {
+      callbackUrl.searchParams.set("next", redirectTo);
+    }
 
     const { error } = await supabase.auth.signInWithOAuth({
       provider: GOOGLE_PROVIDER,
       options: {
-        redirectTo: callbackUrl,
+        redirectTo: callbackUrl.toString(),
       },
     });
 
@@ -104,9 +109,9 @@ export default function LoginPage() {
             />
           </div>
 
-          {errorMessage ? (
+          {activeErrorMessage ? (
             <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {errorMessage}
+              {activeErrorMessage}
             </p>
           ) : null}
 

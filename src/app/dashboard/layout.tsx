@@ -63,28 +63,32 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-sm uppercase tracking-[0.3em] text-muted-foreground">
-              Crochetelu Admin
+          <Link
+            className="flex flex-col gap-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            href="/"
+          >
+            <span className="text-sm uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground">
+              Crochetelu
             </span>
             <span className="text-lg font-semibold">{session.user.email}</span>
-          </div>
+          </Link>
           <nav className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
             {navItems.map((item) => (
-              <Link
-                key={item.href}
-                className="hover:text-foreground"
-                href={item.href}
-              >
+              <Link key={item.href} className="hover:text-foreground" href={item.href}>
                 {item.label}
               </Link>
             ))}
           </nav>
-          <form action={signOut}>
-            <Button size="sm" variant="outline">
-              Cerrar sesion
+          <div className="flex items-center gap-3">
+            <Button asChild size="sm" variant="secondary">
+              <Link href="/">Ir a la tienda</Link>
             </Button>
-          </form>
+            <form action={signOut}>
+              <Button size="sm" variant="outline">
+                Cerrar sesion
+              </Button>
+            </form>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>

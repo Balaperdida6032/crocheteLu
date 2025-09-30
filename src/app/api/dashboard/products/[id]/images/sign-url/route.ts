@@ -3,13 +3,33 @@ import { z } from "zod";
 
 import { requireAdminSession } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createRouteSupabaseClient } from "@/lib/supabase/route";
 
 const payloadSchema = z.object({
   fileName: z.string().min(1),
   contentType: z.string().min(1),
 });
 
-const bucket = process.env.SUPABASE_PRODUCTS_BUCKET ?? "product-images";
+const bucket =
+  process.env.SUPABASE_PRODUCTS_BUCKET ??
+  process.env.NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET ??
+  "product-images";
+
+const getStorageClient = () => {
+  try {
+    const client = createSupabaseAdminClient();
+    return { client, usingServiceRole: true as const };
+  } catch (error) {
+    const fallback = createRouteSupabaseClient();
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        "Using session-based Supabase client for storage operations:",
+        (error as Error).message,
+      );
+    }
+    return { client: fallback, usingServiceRole: false as const };
+  }
+};
 
 export async function POST(
   request: Request,
@@ -30,27 +50,33 @@ export async function POST(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const adminClient = createSupabaseAdminClient();
+  const { client: storageClient, usingServiceRole } = getStorageClient();
   const sanitizedName = parsed.data.fileName.replace(/[^a-zA-Z0-9.\-_]/g, "_");
   const objectPath = `products/${params.id}/${crypto.randomUUID()}-${sanitizedName}`;
 
-  const { data, error } = await adminClient.storage
+  const { data, error } = await storageClient.storage
     .from(bucket)
     .createSignedUploadUrl(objectPath, 60 * 10, {
       contentType: parsed.data.contentType,
     });
 
   if (error || !data) {
-    return NextResponse.json({ error: error?.message ?? "Unable to get signed url" }, { status: 400 });
+    const fallbackMessage = usingServiceRole
+      ? "Unable to get signed url"
+      : "No se pudo generar la URL de carga. Verifica los permisos del bucket o configura SUPABASE_SERVICE_ROLE_KEY.";
+    return NextResponse.json({ error: error?.message ?? fallbackMessage }, { status: 400 });
   }
 
-  const { data: publicUrlData } = adminClient.storage
+  const { data: publicUrlData } = storageClient.storage
     .from(bucket)
     .getPublicUrl(objectPath);
 
+  if (!publicUrlData?.publicUrl) {
+    return NextResponse.json({ error: "Failed to resolve public URL for uploaded image" }, { status: 500 });
+  }
+
   return NextResponse.json(
     {
-      uploadUrl: data.signedUrl,
       token: data.token,
       path: objectPath,
       publicUrl: publicUrlData.publicUrl,

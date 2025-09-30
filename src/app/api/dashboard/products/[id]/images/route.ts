@@ -13,7 +13,26 @@ const insertSchema = z.object({
   sortOrder: z.number().int().min(0).optional(),
 });
 
-const bucket = process.env.SUPABASE_PRODUCTS_BUCKET ?? "product-images";
+const bucket =
+  process.env.SUPABASE_PRODUCTS_BUCKET ??
+  process.env.NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET ??
+  "product-images";
+
+const getStorageClient = () => {
+  try {
+    const client = createSupabaseAdminClient();
+    return { client, usingServiceRole: true as const };
+  } catch (error) {
+    const fallback = createRouteSupabaseClient();
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        "Using session-based Supabase client for storage operations:",
+        (error as Error).message,
+      );
+    }
+    return { client: fallback, usingServiceRole: false as const };
+  }
+};
 
 export async function POST(
   request: Request,
@@ -111,8 +130,17 @@ export async function DELETE(
 
   const pathToDelete = parsed.data.path;
   if (pathToDelete) {
-    const adminClient = createSupabaseAdminClient();
-    await adminClient.storage.from(bucket).remove([pathToDelete]);
+    const { client: storageClient, usingServiceRole } = getStorageClient();
+    const { error: removeError } = await storageClient.storage
+      .from(bucket)
+      .remove([pathToDelete]);
+
+    if (removeError) {
+      const fallbackMessage = usingServiceRole
+        ? removeError.message
+        : `${removeError.message}. Configura SUPABASE_SERVICE_ROLE_KEY o revisa los permisos del bucket.`;
+      return NextResponse.json({ error: fallbackMessage }, { status: 400 });
+    }
   }
 
   revalidatePath(`/dashboard/products/${params.id}/edit`);

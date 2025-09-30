@@ -53,11 +53,11 @@ export default async function Home() {
             Indumentaria tejida a crochet
           </h1>
           <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Porque todos merecemos cosas �nicas.
+            Porque todos merecemos cosas únicas.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="/coleccion">Explorar colecci�n</Link>
+              <Link href="/coleccion">Explorar colección</Link>
             </Button>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default async function Home() {
         <div className="flex flex-col gap-4 text-center">
           <h2 className="text-3xl font-semibold tracking-tight">Piezas destacadas</h2>
           <p className="mx-auto max-w-2xl text-muted-foreground">
-            Explor� algunos de nuestros dise�os preferidos. Personalizamos colores y talles a pedido.
+            Explorá algunos de nuestros diseños preferidos. Personalizamos colores y talles a pedido.
           </p>
         </div>
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
