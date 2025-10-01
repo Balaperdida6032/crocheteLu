@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
   }
 
   if (code) {
-    const supabase = createRouteSupabaseClient();
+    const supabase = await createRouteSupabaseClient();
     const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
 
     if (exchangeError) {

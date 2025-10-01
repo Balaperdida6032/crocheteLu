@@ -2,8 +2,9 @@
 
 import { createRouteSupabaseClient } from "@/lib/supabase/route";
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
-  const supabase = createRouteSupabaseClient();
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createRouteSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -14,7 +15,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
 
   const body = await request.json().catch(() => ({}));
   const like = Boolean(body.like);
-  const productId = params.id;
+  const productId = id;
 
   if (!productId) {
     return NextResponse.json({ error: "Missing product id" }, { status: 400 });

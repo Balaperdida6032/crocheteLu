@@ -1,6 +1,6 @@
 "use client";
 
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createBrowserClient } from "@supabase/ssr";
 
 import type { Database } from "./types";
 
@@ -20,8 +20,5 @@ const resolveSupabaseClientConfig = () => {
 export const createClientSupabase = () => {
   const { supabaseUrl, supabaseAnonKey } = resolveSupabaseClientConfig();
 
-  return createClientComponentClient<Database>({
-    supabaseUrl,
-    supabaseKey: supabaseAnonKey,
-  });
+  return createBrowserClient<Database>(supabaseUrl, supabaseAnonKey);
 };

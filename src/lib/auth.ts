@@ -11,7 +11,7 @@ interface AdminCheck {
 }
 
 export const requireAdminSession = async (): Promise<AdminCheck> => {
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
   const {
     data: { session },
     error,

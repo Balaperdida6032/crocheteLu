@@ -59,7 +59,7 @@ export default async function ColeccionPage({
 }) {
   const page = Math.max(1, Number(searchParams?.page ?? "1"));
   const categoryFilter = searchParams?.categoria ?? "todas";
-  const activeFilter = "activos";
+  const activeFilter = searchParams?.activo ?? "todos";
   const order = searchParams?.orden ?? "recientes";
 
   const supabase = createServerSupabaseClient();
@@ -258,7 +258,7 @@ function Filters({ categories, categoryFilter, order, buildUrl }: FiltersProps) 
           label="Orden"
           options={orderOptions}
           value={order}
-          buildLink={(value) => buildUrl({ orden: value, page: "1" })}
+          buildLink={(value) => buildUrl({ orden: value as OrderOption, page: "1" })}
         />
       </div>
       <ActiveFilterChips chips={activeChips} clearHref={clearAllHref} />
@@ -329,7 +329,7 @@ function FilterOptionItem({ active, label, href }: { active: boolean; label: str
     <Button
       asChild
       size="sm"
-      variant={active ? "secondary" : "ghost"}
+      variant={active ? "default" : "ghost"}
       className={`justify-start rounded-lg ${active ? "text-primary" : "text-foreground"}`}
     >
       <Link href={href}>{label}</Link>
@@ -359,7 +359,7 @@ function SegmentedControl({
               key={option.value}
               asChild
               size="sm"
-              variant={active ? "secondary" : "ghost"}
+              variant={active ? "default" : "ghost"}
               className={`rounded-full px-3 ${active ? "shadow-sm" : ""}`}
             >
               <Link href={buildLink(option.value)}>{option.label}</Link>

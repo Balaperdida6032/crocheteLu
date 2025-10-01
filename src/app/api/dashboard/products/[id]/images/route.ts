@@ -18,12 +18,12 @@ const bucket =
   process.env.NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET ??
   "product-images";
 
-const getStorageClient = () => {
+const getStorageClient = async () => {
   try {
     const client = createSupabaseAdminClient();
     return { client, usingServiceRole: true as const };
   } catch (error) {
-    const fallback = createRouteSupabaseClient();
+    const fallback = await createRouteSupabaseClient();
     if (process.env.NODE_ENV !== "production") {
       console.warn(
         "Using session-based Supabase client for storage operations:",
@@ -36,8 +36,9 @@ const getStorageClient = () => {
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
@@ -53,19 +54,19 @@ export async function POST(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
 
   if (parsed.data.isCover) {
     await supabase
       .from("product_images")
       .update({ is_cover: false })
-      .eq("product_id", params.id);
+      .eq("product_id", id);
   }
 
   const { data, error } = await supabase
     .from("product_images")
     .insert({
-      product_id: params.id,
+      product_id: id,
       url: parsed.data.url,
       is_cover: parsed.data.isCover ?? false,
       sort_order: parsed.data.sortOrder ?? 0,
@@ -77,7 +78,7 @@ export async function POST(
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  revalidatePath(`/dashboard/products/${params.id}/edit`);
+  revalidatePath(`/dashboard/products/${id}/edit`);
 
   return NextResponse.json({ image: data }, { status: 201 });
 }
@@ -88,8 +89,9 @@ const deleteSchema = z.object({
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
@@ -106,7 +108,7 @@ export async function DELETE(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
 
   const { data: image, error: fetchError } = await supabase
     .from("product_images")
@@ -122,7 +124,7 @@ export async function DELETE(
     .from("product_images")
     .delete()
     .eq("id", imageId)
-    .eq("product_id", params.id);
+    .eq("product_id", id);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });
@@ -130,7 +132,7 @@ export async function DELETE(
 
   const pathToDelete = parsed.data.path;
   if (pathToDelete) {
-    const { client: storageClient, usingServiceRole } = getStorageClient();
+    const { client: storageClient, usingServiceRole } = await getStorageClient();
     const { error: removeError } = await storageClient.storage
       .from(bucket)
       .remove([pathToDelete]);
@@ -143,7 +145,7 @@ export async function DELETE(
     }
   }
 
-  revalidatePath(`/dashboard/products/${params.id}/edit`);
+  revalidatePath(`/dashboard/products/${id}/edit`);
 
   return NextResponse.json({ success: true }, { status: 200 });
 }
@@ -154,8 +156,9 @@ const coverSchema = z.object({
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
@@ -167,24 +170,24 @@ export async function PATCH(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
 
   await supabase
     .from("product_images")
     .update({ is_cover: false })
-    .eq("product_id", params.id);
+    .eq("product_id", id);
 
   const { error } = await supabase
     .from("product_images")
     .update({ is_cover: true })
     .eq("id", parsed.data.imageId)
-    .eq("product_id", params.id);
+    .eq("product_id", id);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  revalidatePath(`/dashboard/products/${params.id}/edit`);
+  revalidatePath(`/dashboard/products/${id}/edit`);
 
   return NextResponse.json({ success: true }, { status: 200 });
 }

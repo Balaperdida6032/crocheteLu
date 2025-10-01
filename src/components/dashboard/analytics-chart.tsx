@@ -37,29 +37,30 @@ export function AnalyticsChart() {
         const thirtyDaysAgo = new Date();
         thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-        const { data: pageViews, error: pageViewsError } = await supabase
-          .from('page_views')
-          .select('timestamp, page_url')
-          .gte('timestamp', thirtyDaysAgo.toISOString())
-          .order('timestamp', { ascending: true });
+        // Temporalmente comentado hasta que se configure la tabla en Supabase
+        // const { data: pageViews, error: pageViewsError } = await supabase
+        //   .from('page_views')
+        //   .select('timestamp, page_url')
+        //   .gte('timestamp', thirtyDaysAgo.toISOString())
+        //   .order('timestamp', { ascending: true });
 
-        if (pageViewsError) {
-          console.error('Error fetching page views:', pageViewsError);
-          // Fallback a datos simulados si hay error
-          generateFallbackData();
-          return;
-        }
+        // if (pageViewsError) {
+        //   console.error('Error fetching page views:', pageViewsError);
+        //   // Fallback a datos simulados si hay error
+        //   generateFallbackData();
+        //   return;
+        // }
 
         // Obtener datos de likes de productos
-        const { data: likes, error: likesError } = await supabase
-          .from('product_likes')
-          .select('created_at')
-          .gte('created_at', thirtyDaysAgo.toISOString())
-          .order('created_at', { ascending: true });
+        // const { data: likes, error: likesError } = await supabase
+        //   .from('product_likes')
+        //   .select('created_at')
+        //   .gte('created_at', thirtyDaysAgo.toISOString())
+        //   .order('created_at', { ascending: true });
 
-        if (likesError) {
-          console.error('Error fetching likes:', likesError);
-        }
+        // if (likesError) {
+        //   console.error('Error fetching likes:', likesError);
+        // }
 
         // Procesar datos por día
         const analyticsData: AnalyticsData[] = [];
@@ -76,41 +77,44 @@ export function AnalyticsChart() {
         }
 
         // Contar vistas por día
-        pageViews?.forEach(view => {
-          const date = new Date(view.timestamp).toISOString().split('T')[0];
-          if (dailyViews[date] !== undefined) {
-            dailyViews[date]++;
-          }
-        });
+        // pageViews?.forEach(view => {
+        //   const date = new Date(view.timestamp).toISOString().split('T')[0];
+        //   if (dailyViews[date] !== undefined) {
+        //     dailyViews[date]++;
+        //   }
+        // });
 
         // Contar likes por día
-        likes?.forEach(like => {
-          const date = new Date(like.created_at).toISOString().split('T')[0];
-          if (dailyLikes[date] !== undefined) {
-            dailyLikes[date]++;
-          }
-        });
+        // likes?.forEach(like => {
+        //   const date = new Date(like.created_at).toISOString().split('T')[0];
+        //   if (dailyLikes[date] !== undefined) {
+        //     dailyLikes[date]++;
+        //   }
+        // });
 
         // Crear array de datos
-        Object.keys(dailyViews).forEach(date => {
-          analyticsData.push({
-            date,
-            views: dailyViews[date],
-            likes: dailyLikes[date] || 0,
-          });
-        });
+        // Object.keys(dailyViews).forEach(date => {
+        //   analyticsData.push({
+        //     date,
+        //     views: dailyViews[date],
+        //     likes: dailyLikes[date] || 0,
+        //   });
+        // });
 
         // Calcular estadísticas
-        const totalViews = Object.values(dailyViews).reduce((sum, views) => sum + views, 0);
-        const totalLikes = Object.values(dailyLikes).reduce((sum, likes) => sum + likes, 0);
+        // const totalViews = Object.values(dailyViews).reduce((sum, views) => sum + views, 0);
+        // const totalLikes = Object.values(dailyLikes).reduce((sum, likes) => sum + likes, 0);
 
-        setData(analyticsData);
-        setStats({
-          totalViews,
-          totalLikes,
-          avgViewsPerDay: Math.floor(totalViews / 30),
-          avgLikesPerDay: Math.floor(totalLikes / 30),
-        });
+        // setData(analyticsData);
+        // setStats({
+        //   totalViews,
+        //   totalLikes,
+        //   avgViewsPerDay: Math.floor(totalViews / 30),
+        //   avgLikesPerDay: Math.floor(totalLikes / 30),
+        // });
+        
+        // Usar datos simulados temporalmente
+        generateFallbackData();
       } catch (error) {
         console.error("Error fetching analytics:", error);
         generateFallbackData();

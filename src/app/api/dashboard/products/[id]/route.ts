@@ -15,8 +15,9 @@ const payloadSchema = z.object({
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
@@ -38,11 +39,11 @@ export async function PATCH(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
   const { data, error } = await supabase
     .from("products")
     .update(parsed.data)
-    .eq("id", params.id)
+    .eq("id", id)
     .select("*")
     .single();
 
@@ -51,27 +52,28 @@ export async function PATCH(
   }
 
   revalidatePath("/dashboard/products");
-  revalidatePath(`/dashboard/products/${params.id}/edit`);
+  revalidatePath(`/dashboard/products/${id}/edit`);
 
   return NextResponse.json({ product: data }, { status: 200 });
 }
 
 export async function DELETE(
   _request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
   }
 
-  const supabase = createRouteSupabaseClient();
+  const supabase = await createRouteSupabaseClient();
 
   // Primero obtener todas las imágenes del producto
   const { data: images, error: imagesError } = await supabase
     .from("product_images")
     .select("id, url")
-    .eq("product_id", params.id);
+    .eq("product_id", id);
 
   if (imagesError) {
     console.error("Error fetching product images:", imagesError);
@@ -82,7 +84,7 @@ export async function DELETE(
     const { error: deleteImagesError } = await supabase
       .from("product_images")
       .delete()
-      .eq("product_id", params.id);
+      .eq("product_id", id);
 
     if (deleteImagesError) {
       console.error("Error deleting images from database:", deleteImagesError);
@@ -92,7 +94,7 @@ export async function DELETE(
   }
 
   // Eliminar el producto
-  const { error } = await supabase.from("products").delete().eq("id", params.id);
+  const { error } = await supabase.from("products").delete().eq("id", id);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });

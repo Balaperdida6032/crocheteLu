@@ -80,7 +80,7 @@ export default async function DashboardLayout({
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Button asChild size="sm" variant="secondary">
+            <Button asChild size="sm" variant="default">
               <Link href="/">Ir a la tienda</Link>
             </Button>
             <form action={signOut}>

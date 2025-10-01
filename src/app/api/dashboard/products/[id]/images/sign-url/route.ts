@@ -15,12 +15,12 @@ const bucket =
   process.env.NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET ??
   "product-images";
 
-const getStorageClient = () => {
+const getStorageClient = async () => {
   try {
     const client = createSupabaseAdminClient();
     return { client, usingServiceRole: true as const };
   } catch (error) {
-    const fallback = createRouteSupabaseClient();
+    const fallback = await createRouteSupabaseClient();
     if (process.env.NODE_ENV !== "production") {
       console.warn(
         "Using session-based Supabase client for storage operations:",
@@ -33,8 +33,9 @@ const getStorageClient = () => {
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
@@ -50,15 +51,13 @@ export async function POST(
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
-  const { client: storageClient, usingServiceRole } = getStorageClient();
+  const { client: storageClient, usingServiceRole } = await getStorageClient();
   const sanitizedName = parsed.data.fileName.replace(/[^a-zA-Z0-9.\-_]/g, "_");
-  const objectPath = `products/${params.id}/${crypto.randomUUID()}-${sanitizedName}`;
+  const objectPath = `products/${id}/${crypto.randomUUID()}-${sanitizedName}`;
 
   const { data, error } = await storageClient.storage
     .from(bucket)
-    .createSignedUploadUrl(objectPath, 60 * 10, {
-      contentType: parsed.data.contentType,
-    });
+    .createSignedUploadUrl(objectPath, { upsert: false });
 
   if (error || !data) {
     const fallbackMessage = usingServiceRole

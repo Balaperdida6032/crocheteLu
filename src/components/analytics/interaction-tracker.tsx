@@ -21,13 +21,14 @@ export function InteractionTracker() {
       try {
         const supabase = createClientSupabase();
         
-        const { error } = await supabase
-          .from('user_interactions')
-          .insert([eventData]);
+        // Temporalmente comentado hasta que se configure la tabla en Supabase
+        // const { error } = await supabase
+        //   .from('user_interactions')
+        //   .insert([eventData]);
 
-        if (error) {
-          console.error('Error tracking interaction:', error);
-        }
+        // if (error) {
+        //   console.error('Error tracking interaction:', error);
+        // }
       } catch (error) {
         console.error('Error in interaction tracking:', error);
       }
