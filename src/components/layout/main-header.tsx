@@ -7,9 +7,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { createServerActionSupabaseClient, createServerSupabaseClient } from "@/lib/supabase/server";
 
 const navItems = [
-  { href: "/coleccion", label: "Coleccion" },
-  { href: "/#destacados", label: "Destacados" },
-  { href: "/#preguntas", label: "Preguntas frecuentes" },
+  { href: "/coleccion", label: "Coleccion" }, 
+  { href: "/pedido", label: "Realizar Pedido" },
 ];
 
 const signOut = async () => {
@@ -35,12 +34,19 @@ export async function MainHeader() {
     (user?.user_metadata?.full_name as string | undefined)?.trim() ??
     user?.email ?? "Perfil";
   const avatarFallback = displayName.slice(0, 1).toUpperCase();
+  
+  // Verificar si el usuario es admin
+  const isAdmin = user?.user_metadata?.role === 'admin' || 
+                  user?.user_metadata?.is_admin === true ||
+                  user?.email === 'bartaburuagustin@gmail.com' ||
+                  user?.email === 'admin@crochetelu.com';
 
   return (
     <header className="border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link className="text-2xl font-semibold tracking-tight text-foreground" href="/">
-          Crochetelu
+        <Link className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-foreground" href="/">
+        <Image src="/images/logotipo.png" alt="Made ByLu" width={32} height={32} />
+          Made ByLu
         </Link>
         <nav className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
           {navItems.map((item) => (
@@ -78,9 +84,11 @@ export async function MainHeader() {
                 <Link className="px-3 py-2 text-sm hover:bg-muted" href="/profile/likes">
                   Me gustas
                 </Link>
-                <Link className="px-3 py-2 text-sm hover:bg-muted" href="/dashboard">
-                  Dashboard
-                </Link>
+                {isAdmin && (
+                  <Link className="px-3 py-2 text-sm hover:bg-muted" href="/dashboard">
+                    Dashboard
+                  </Link>
+                )}
               </div>
               <div className="border-t border-border p-3">
                 <form action={signOut}>

@@ -12,7 +12,7 @@ const priceFormatter = new Intl.NumberFormat("es-UY", {
   currency: "UYU",
 });
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "598091656595";
 
 export default async function ProductDetailPage({ params }: { params: { id: string } }) {
   const supabase = createServerSupabaseClient();
@@ -100,7 +100,7 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
               <p className="text-sm text-muted-foreground">
                 Contanos por WhatsApp para coordinar tu pedido personalizado.
               </p>
-              <Button asChild className="w-full rounded-xl bg-green-600 text-white hover:bg-green-700" size="lg">
+              <Button asChild className="w-full rounded-xl bg-primary text-white hover:bg-primary/90" size="lg">
                 <Link href={whatsappUrl} rel="noopener noreferrer" target="_blank">
                   Me interesa
                 </Link>

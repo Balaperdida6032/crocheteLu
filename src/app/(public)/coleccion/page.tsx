@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/product-card";
@@ -6,6 +7,37 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Colección de Crochet",
+  description: "Explorá nuestra colección completa de prendas de crochet tejidas a mano. Guantes, tops, vestidos, gorras y más. Cada pieza es única y artesanal.",
+  keywords: [
+    "colección crochet",
+    "prendas crochet Uruguay",
+    "ropa artesanal",
+    "indumentaria tejida a mano",
+    "boutique crochet",
+    "productos crochet"
+  ],
+  openGraph: {
+    title: "Colección de Crochet | Crochetelu",
+    description: "Explorá nuestra colección completa de prendas de crochet tejidas a mano. Cada pieza es única y artesanal.",
+    url: "https://crochetelu.com/coleccion",
+    images: [
+      {
+        url: "/coleccion-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Colección de Crochet - Crochetelu",
+      },
+    ],
+  },
+  twitter: {
+    title: "Colección de Crochet | Crochetelu",
+    description: "Explorá nuestra colección completa de prendas de crochet tejidas a mano.",
+    images: ["/coleccion-twitter.jpg"],
+  },
+};
 
 const ITEMS_PER_PAGE = 12;
 
@@ -118,7 +150,6 @@ export default async function ColeccionPage({
       </header>
 
       <Filters
-        activeFilter={activeFilter}
         buildUrl={buildUrl}
         categories={categories ?? []}
         categoryFilter={categoryFilter}
@@ -161,12 +192,11 @@ export default async function ColeccionPage({
 interface FiltersProps {
   categories: CategoryOption[];
   categoryFilter: string;
-  activeFilter: string;
   order: string;
   buildUrl: (next: Partial<SearchParams>) => string;
 }
 
-function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: FiltersProps) {
+function Filters({ categories, categoryFilter, order, buildUrl }: FiltersProps) {
   const selectedCategoryLabel =
     categoryFilter === "todas"
       ? "Todas"
@@ -190,7 +220,10 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
       .map(([title, items]) => ({
         title,
         items: items
-          .map(({ id, name }) => ({ id, label: (name ?? title).trim() }))
+          .map(({ id, name }) => ({ 
+            id, 
+            label: (name ?? title).trim().replace(/\n/g, '').replace(/\r/g, '') 
+          }))
           .filter(({ label }) => label.length > 0),
       }))
       .filter(({ items }) => items.length > 0),
@@ -205,8 +238,6 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
   if (categoryFilter !== "todas") {
     activeChips.push({ label: selectedCategoryLabel, href: buildUrl({ categoria: "todas", page: "1" }) });
   }
-  ) });
-  }
   if (order !== "recientes") {
     const label = orderOptions.find((option) => option.value === order)?.label ?? order;
     activeChips.push({ label, href: buildUrl({ orden: "recientes", page: "1" }) });
@@ -215,8 +246,8 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
   const clearAllHref = buildUrl({ categoria: "todas", orden: "recientes", page: "1" });
 
   return (
-    <div className="rounded-xl border border-border bg-card/50 p-4 shadow-sm">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="rounded-xl border border-border bg-card/50 p-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2">
         <CategoryFilterButton
           currentValue={categoryFilter}
           buildUrl={(value) => buildUrl({ categoria: value, page: "1" })}
@@ -224,8 +255,6 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
           columns={columns}
         />
         <SegmentedControl
-          label="Estado"
-           <SegmentedControl
           label="Orden"
           options={orderOptions}
           value={order}
@@ -256,23 +285,23 @@ function CategoryFilterButton({
         <Button
           size="sm"
           variant="outline"
-          className="min-w-[200px] justify-between rounded-full border-border bg-background px-4"
+          className="min-w-[180px] justify-between rounded-full border-border bg-background px-3"
         >
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Categoria</span>
           <span className="truncate text-sm text-foreground">{selectedLabel}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-[580px] p-0">
+      <PopoverContent align="start" className="w-[520px] p-0">
         <div className="flex items-center justify-between border-b border-border px-3 py-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Seleccionar categoria</p>
           <Button asChild size="sm" variant="ghost" className="text-xs text-muted-foreground">
             <Link href={buildUrl("todas")}>Limpiar</Link>
           </Button>
         </div>
-        <ScrollArea className="max-h-72">
-          <div className="flex flex-wrap items-start gap-6 p-4">
+        <ScrollArea className="max-h-64">
+          <div className="flex flex-wrap items-start gap-4 p-3">
             {columns.map((column) => (
-              <div key={column.title} className="min-w-[160px] space-y-2">
+              <div key={column.title} className="min-w-[140px] space-y-2">
                 <p className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {column.title}
                 </p>

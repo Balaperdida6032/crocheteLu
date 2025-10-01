@@ -8,6 +8,7 @@ import { Loader2, UserPlus, Mail, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TermsModal } from "@/components/ui/terms-modal";
 import { createClientSupabase } from "@/lib/supabase/client";
 
 export default function RegisterPage() {
@@ -18,9 +19,19 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [modalType, setModalType] = useState<"terms" | "privacy">("terms");
 
   const handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    
+    if (!acceptTerms) {
+      setErrorMessage("Debe aceptar los términos y condiciones y la política de privacidad para continuar.");
+      return;
+    }
+    
     setLoading(true);
     setErrorMessage(null);
     setInfoMessage(null);
@@ -96,6 +107,42 @@ export default function RegisterPage() {
             />
           </div>
 
+          <div className="space-y-2">
+            <div className="flex items-start space-x-2">
+              <input
+                id="terms"
+                type="checkbox"
+                checked={acceptTerms}
+                onChange={(e) => setAcceptTerms(e.target.checked)}
+                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+              />
+              <label htmlFor="terms" className="text-sm text-muted-foreground">
+                Acepto los{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalType("terms");
+                    setTermsModalOpen(true);
+                  }}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  términos y condiciones
+                </button>{" "}
+                y la{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalType("privacy");
+                    setPrivacyModalOpen(true);
+                  }}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  política de privacidad
+                </button>
+              </label>
+            </div>
+          </div>
+
           {errorMessage ? (
             <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
               {errorMessage}
@@ -125,6 +172,17 @@ export default function RegisterPage() {
           </Link>
         </p>
       </main>
+
+      <TermsModal
+        open={termsModalOpen}
+        onOpenChange={setTermsModalOpen}
+        type={modalType}
+      />
+      <TermsModal
+        open={privacyModalOpen}
+        onOpenChange={setPrivacyModalOpen}
+        type={modalType}
+      />
     </div>
   );
 }

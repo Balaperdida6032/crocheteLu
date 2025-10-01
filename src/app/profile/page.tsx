@@ -1,10 +1,6 @@
-﻿import Link from "next/link";
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 
 import { ProfileForm } from "@/components/profile/profile-form";
-import { Button } from "@/components/ui/button";
-import { MainFooter } from "@/components/layout/main-footer";
-import { MainHeader } from "@/components/layout/main-header";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export default async function ProfilePage() {

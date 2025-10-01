@@ -75,28 +75,55 @@ export function ProfileForm({ email, initialDisplayName, initialBio, initialAvat
     const file = event.target.files?.[0];
     if (!file) return;
 
+    // Validar tamaño del archivo (2MB máximo)
+    if (file.size > 2 * 1024 * 1024) {
+      setError("El archivo es demasiado grande. El tamaño máximo es 2MB.");
+      return;
+    }
+
+    // Validar tipo de archivo
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/svg+xml', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      setError("Tipo de archivo no válido. Solo se permiten JPG, PNG, SVG y WebP.");
+      return;
+    }
+
     setIsUploading(true);
     setError(null);
     setMessage(null);
 
-    const fileExt = file.name.split(".").pop();
-    const fileName = `${crypto.randomUUID()}.${fileExt}`;
-    const filePath = `avatars/${fileName}`;
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setError("No se pudo obtener la información del usuario");
+        return;
+      }
 
-    const { error: uploadError } = await supabase.storage.from(AVATAR_BUCKET).upload(filePath, file, {
-      upsert: true,
-    });
+      const fileExt = file.name.split(".").pop();
+      const fileName = `${crypto.randomUUID()}.${fileExt}`;
+      const filePath = `${user.id}/${fileName}`;
 
-    if (uploadError) {
-      setError(uploadError.message);
+      const { error: uploadError } = await supabase.storage.from(AVATAR_BUCKET).upload(filePath, file, {
+        upsert: true,
+        cacheControl: '3600',
+      });
+
+      if (uploadError) {
+        console.error('Upload error:', uploadError);
+        setError(`Error al subir la imagen: ${uploadError.message}`);
+        setIsUploading(false);
+        return;
+      }
+
+      const { data: publicUrlData } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(filePath);
+      setAvatarUrl(publicUrlData.publicUrl);
+      setMessage("Imagen actualizada correctamente");
+    } catch (err) {
+      console.error('Unexpected error:', err);
+      setError("Error inesperado al subir la imagen. Inténtalo de nuevo.");
+    } finally {
       setIsUploading(false);
-      return;
     }
-
-    const { data: publicUrlData } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(filePath);
-    setAvatarUrl(publicUrlData.publicUrl);
-    setMessage("Imagen actualizada");
-    setIsUploading(false);
   };
 
   return (

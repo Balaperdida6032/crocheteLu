@@ -66,10 +66,120 @@ export async function DELETE(
   }
 
   const supabase = createRouteSupabaseClient();
+
+  // Primero obtener todas las imágenes del producto
+  const { data: images, error: imagesError } = await supabase
+    .from("product_images")
+    .select("id, url")
+    .eq("product_id", params.id);
+
+  if (imagesError) {
+    console.error("Error fetching product images:", imagesError);
+  }
+
+  // Eliminar las imágenes de la tabla product_images primero
+  if (images && images.length > 0) {
+    const { error: deleteImagesError } = await supabase
+      .from("product_images")
+      .delete()
+      .eq("product_id", params.id);
+
+    if (deleteImagesError) {
+      console.error("Error deleting images from database:", deleteImagesError);
+    } else {
+      console.log(`Successfully deleted ${images.length} image records from database`);
+    }
+  }
+
+  // Eliminar el producto
   const { error } = await supabase.from("products").delete().eq("id", params.id);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });
+  }
+
+  // Eliminar las imágenes de Storage si existen
+  if (images && images.length > 0) {
+    const bucket = process.env.SUPABASE_PRODUCTS_BUCKET ?? 
+                   process.env.NEXT_PUBLIC_SUPABASE_PRODUCTS_BUCKET ?? 
+                   "product-images";
+
+    try {
+      // Usar el cliente admin para eliminar archivos de Storage
+      const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
+      const adminClient = createSupabaseAdminClient();
+      
+      // Extraer el path del URL (asumiendo formato: https://domain.com/storage/v1/object/public/bucket/path)
+      const pathsToDelete = images
+        .map(img => {
+          // Extraer el path del URL de Supabase Storage
+          const urlParts = img.url.split('/storage/v1/object/public/');
+          if (urlParts.length > 1) {
+            return urlParts[1]; // Esto debería ser "bucket/path"
+          }
+          return null;
+        })
+        .filter((path): path is string => Boolean(path));
+
+      if (pathsToDelete.length > 0) {
+        console.log(`Attempting to delete ${pathsToDelete.length} images from storage:`, pathsToDelete);
+        
+        const { error: storageError } = await adminClient.storage
+          .from(bucket)
+          .remove(pathsToDelete);
+
+        if (storageError) {
+          console.error("Error deleting images from storage:", storageError);
+          // Intentar con el cliente normal como fallback
+          try {
+            const { error: fallbackError } = await supabase.storage
+              .from(bucket)
+              .remove(pathsToDelete);
+            
+            if (fallbackError) {
+              console.error("Fallback storage deletion also failed:", fallbackError);
+            } else {
+              console.log(`Successfully deleted ${pathsToDelete.length} images from storage (fallback)`);
+            }
+          } catch (fallbackError) {
+            console.error("Fallback storage deletion failed:", fallbackError);
+          }
+        } else {
+          console.log(`Successfully deleted ${pathsToDelete.length} images from storage`);
+        }
+      } else {
+        console.log("No valid paths found to delete from storage");
+      }
+    } catch (adminError) {
+      console.error("Error creating admin client for storage deletion:", adminError);
+      // Intentar con el cliente normal como fallback
+      try {
+        const pathsToDelete = images
+          .map(img => {
+            // Extraer el path del URL de Supabase Storage
+            const urlParts = img.url.split('/storage/v1/object/public/');
+            if (urlParts.length > 1) {
+              return urlParts[1]; // Esto debería ser "bucket/path"
+            }
+            return null;
+          })
+          .filter((path): path is string => Boolean(path));
+
+        if (pathsToDelete.length > 0) {
+          const { error: storageError } = await supabase.storage
+            .from(bucket)
+            .remove(pathsToDelete);
+
+          if (storageError) {
+            console.error("Error deleting images from storage (fallback):", storageError);
+          } else {
+            console.log(`Successfully deleted ${pathsToDelete.length} images from storage (fallback)`);
+          }
+        }
+      } catch (fallbackError) {
+        console.error("Fallback storage deletion failed:", fallbackError);
+      }
+    }
   }
 
   revalidatePath("/dashboard/products");

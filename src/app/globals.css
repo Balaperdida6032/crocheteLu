@@ -12,7 +12,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 222.2 47.4% 11.2%;
 
-  --primary: 16 77% 55%;
+  --primary: 330 81% 60%;
   --primary-foreground: 355 100% 97%;
 
   --secondary: 204 20% 90%;
@@ -21,7 +21,7 @@
   --muted: 210 20% 96%;
   --muted-foreground: 215.4 16.3% 44.7%;
 
-  --accent: 16 77% 55%;
+  --accent: 330 81% 60%;
   --accent-foreground: 355 100% 97%;
 
   --destructive: 0 62.8% 30.6%;
@@ -44,7 +44,7 @@
   --popover: 222.2 84% 5.9%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 16 77% 55%;
+  --primary: 330 81% 60%;
   --primary-foreground: 355 100% 97%;
 
   --secondary: 217.2 32.6% 17.5%;
@@ -71,6 +71,50 @@
   body {
     @apply min-h-screen bg-background font-sans text-base text-foreground antialiased;
   }
+}
+
+/* Animaciones personalizadas para la página de pedido */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-slow {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out;
+}
+
+.animate-fade-in-slow {
+  animation: fade-in-slow 1.5s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
 
 

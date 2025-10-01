@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 
+import { AnalyticsChart } from "@/components/dashboard/analytics-chart";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-
-const ADMIN_ROLE = "admin";
 
 export default async function DashboardPage() {
   const supabase = createServerSupabaseClient();
@@ -14,26 +13,13 @@ export default async function DashboardPage() {
     redirect("/login?redirect=/dashboard");
   }
 
-  const metadataRole =
-    (session.user.app_metadata?.role as string | undefined) ??
-    (session.user.user_metadata?.role as string | undefined) ??
-    null;
+  // Verificar si el usuario es admin usando la misma lógica que el header
+  const isAdmin = session.user.user_metadata?.role === 'admin' || 
+                  session.user.user_metadata?.is_admin === true ||
+                  session.user.email === 'bartaburuagustin@gmail.com' ||
+                  session.user.email === 'admin@crochetelu.com';
 
-  let role = metadataRole;
-
-  if (!role) {
-    const { data, error } = await supabase
-      .from("users")
-      .select("role")
-      .eq("id", session.user.id)
-      .single();
-
-    if (!error && data?.role) {
-      role = data.role as string;
-    }
-  }
-
-  if (role !== ADMIN_ROLE) {
+  if (!isAdmin) {
     redirect("/");
   }
 
@@ -47,12 +33,9 @@ export default async function DashboardPage() {
         </p>
       </header>
 
-      <section className="grid gap-6 rounded-xl border border-border bg-card p-8 shadow-sm">
-        <h2 className="text-2xl font-semibold">Resumen rapido</h2>
-        <p className="text-sm text-muted-foreground">
-          Reemplaza este bloque con graficos, metricas o accesos directos a las
-          funcionalidades clave del negocio.
-        </p>
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm">
+        <h2 className="text-2xl font-semibold mb-6">Resumen rápido</h2>
+        <AnalyticsChart />
       </section>
     </div>
   );
