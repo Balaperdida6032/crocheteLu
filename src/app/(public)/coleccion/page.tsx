@@ -140,10 +140,10 @@ export default async function ColeccionPage({
 
   const currentListRedirect = buildUrl({ page: String(page) });
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-16">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16">
       <header className="space-y-4 text-center">
         <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Coleccion</p>
-        <h1 className="text-4xl font-semibold tracking-tight">Todas las piezas disponibles</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Todas las piezas disponibles</h1>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
           Filtra por categoria, ordena por precio o revisa las piezas mas recientes. Todos los productos estan tejidos artesanalmente en Argentina.
         </p>
@@ -247,7 +247,7 @@ function Filters({ categories, categoryFilter, order, buildUrl }: FiltersProps) 
 
   return (
     <div className="rounded-xl border border-border bg-card/50 p-3 shadow-sm">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
         <CategoryFilterButton
           currentValue={categoryFilter}
           buildUrl={(value) => buildUrl({ categoria: value, page: "1" })}
@@ -285,13 +285,13 @@ function CategoryFilterButton({
         <Button
           size="sm"
           variant="outline"
-          className="min-w-[180px] justify-between rounded-full border-border bg-background px-3"
+          className="w-full justify-between rounded-full border-border bg-background px-3 sm:min-w-[180px] sm:w-auto"
         >
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Categoria</span>
           <span className="truncate text-sm text-foreground">{selectedLabel}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-[520px] p-0">
+      <PopoverContent align="start" className="w-[90vw] max-w-[520px] p-0">
         <div className="flex items-center justify-between border-b border-border px-3 py-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Seleccionar categoria</p>
           <Button asChild size="sm" variant="ghost" className="text-xs text-muted-foreground">
@@ -349,9 +349,9 @@ function SegmentedControl({
   buildLink: (value: string) => string;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
       <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
-      <div className="flex items-center gap-1 rounded-full border border-border bg-background p-1">
+      <div className="flex items-center gap-1 rounded-full border border-border bg-background p-1 overflow-x-auto">
         {options.map((option) => {
           const active = option.value === value;
           return (
@@ -360,7 +360,7 @@ function SegmentedControl({
               asChild
               size="sm"
               variant={active ? "default" : "ghost"}
-              className={`rounded-full px-3 ${active ? "shadow-sm" : ""}`}
+              className={`rounded-full px-2 text-xs sm:px-3 sm:text-sm whitespace-nowrap ${active ? "shadow-sm" : ""}`}
             >
               <Link href={buildLink(option.value)}>{option.label}</Link>
             </Button>

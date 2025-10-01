@@ -34,35 +34,35 @@ export function ProductCard({
   const priceLabel = price !== null && price !== undefined ? priceFormatter.format(price) : "Consultar";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[28px] border border-border bg-card/60 p-4 shadow transition-shadow hover:shadow-lg">
-      <div className="relative h-40 w-full overflow-hidden rounded-3xl bg-muted">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card/60 p-3 shadow transition-shadow hover:shadow-lg sm:rounded-[28px] sm:p-4">
+      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-muted sm:h-40 sm:rounded-3xl">
         {hasImage ? (
           <Image alt={title} fill className="object-cover transition-transform group-hover:scale-[1.02]" src={imageUrl!} />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-sm uppercase tracking-wide text-muted-foreground">
+          <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-wide text-muted-foreground sm:text-sm">
             Imagen del producto
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-end p-3">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-end p-2 sm:p-3">
           <div className="pointer-events-auto">
             <ProductLikeButton initialLiked={isLiked} productId={productId} redirectTo={likeRedirectTo} />
           </div>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-1 pb-1 pt-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col">
-            <h3 className="text-base font-semibold text-card-foreground">{title}</h3>
+      <div className="flex flex-1 flex-col gap-2 px-1 pb-1 pt-3 sm:gap-3 sm:pt-4">
+        <div className="flex items-start justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col min-w-0 flex-1">
+            <h3 className="text-sm font-semibold text-card-foreground sm:text-base line-clamp-2">{title}</h3>
             {category ? (
-              <Badge className="mt-1 w-fit rounded-full" variant="outline">
+              <Badge className="mt-1 w-fit rounded-full text-xs" variant="outline">
                 {category}
               </Badge>
             ) : null}
           </div>
-          <span className="text-sm font-semibold text-primary">{priceLabel}</span>
+          <span className="text-xs font-semibold text-primary sm:text-sm whitespace-nowrap">{priceLabel}</span>
         </div>
         <Link
-          className="mt-auto inline-flex cursor-pointer items-center justify-center rounded-xl border-[1.58px] border-zinc-600 bg-zinc-950 px-5 py-3 text-sm font-medium text-slate-200 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          className="mt-auto inline-flex cursor-pointer items-center justify-center rounded-lg border-[1.58px] border-zinc-600 bg-zinc-950 px-4 py-2 text-xs font-medium text-slate-200 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-xl sm:px-5 sm:py-3 sm:text-sm"
           href={href}
         >
           Ver Detalle

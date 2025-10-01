@@ -88,7 +88,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-24 text-center">
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-16 text-center sm:gap-8 sm:px-6 sm:py-24">
           <span className="animate-fade-in rounded-full border border-border bg-background px-4 py-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">
             Hecho a mano en Uruguay
           </span>
@@ -117,14 +117,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="destacados" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="destacados" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-col gap-4 text-center">
           <h2 className="animate-fade-in text-3xl font-semibold tracking-tight">Piezas destacadas</h2>
           <p className="animate-fade-in mx-auto max-w-2xl text-muted-foreground" style={{ animationDelay: '0.2s' }}>
             Explorá algunos de nuestros diseños preferidos. Personalizamos colores y talles a pedido.
           </p>
         </div>
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {(featuredProducts ?? []).map((product, index) => {
             const cover = product.images?.find((image) => image.is_cover) ?? product.images?.[0] ?? null;
             return (

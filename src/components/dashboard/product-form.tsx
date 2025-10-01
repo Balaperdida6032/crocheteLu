@@ -278,10 +278,10 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 px-4 sm:space-y-10 sm:px-0">
       <Form {...form}>
-        <form className="space-y-8" onSubmit={handleSubmit}>
-          <div className="grid gap-6 sm:grid-cols-2">
+        <form className="space-y-6 sm:space-y-8" onSubmit={handleSubmit}>
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="title"
@@ -318,7 +318,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
             )}
           />
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="category_id"
@@ -357,10 +357,10 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
               control={form.control}
               name="active"
               render={({ field }) => (
-                <FormItem className="flex items-center justify-between rounded-lg border border-border px-4 py-3">
+                <FormItem className="flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
                   <div className="space-y-1">
                     <FormLabel>Producto activo</FormLabel>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs text-muted-foreground sm:text-sm">
                       Los clientes solo pueden ver productos activos.
                     </p>
                   </div>
@@ -385,14 +385,14 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
             </label>
 
             {files.length > 0 ? (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {files.map((file) => (
                   <li key={file.name} className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
-                    <div className="truncate">
-                      <p className="font-medium">{file.name}</p>
+                    <div className="truncate min-w-0 flex-1">
+                      <p className="font-medium truncate">{file.name}</p>
                       <p className="text-xs text-muted-foreground">{(file.size / 1024).toFixed(1)} KB</p>
                     </div>
-                    <Button onClick={() => removeSelectedFile(file.name)} size="sm" type="button" variant="ghost">
+                    <Button onClick={() => removeSelectedFile(file.name)} size="sm" type="button" variant="ghost" className="ml-2 flex-shrink-0">
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </li>
@@ -403,17 +403,17 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
             {existingImages.length > 0 ? (
               <div className="space-y-3">
                 <h3 className="text-sm font-semibold text-muted-foreground">Imagenes actuales</h3>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {existingImages
                     .sort((a, b) => a.sort_order - b.sort_order)
                     .map((image) => (
-                      <div key={image.id} className="flex flex-col gap-2 rounded-lg border border-border p-3">
-                        <div className="relative h-40 overflow-hidden rounded-md bg-muted">
+                      <div key={image.id} className="flex flex-col gap-3 rounded-lg border border-border p-3">
+                        <div className="relative h-32 overflow-hidden rounded-md bg-muted sm:h-40">
                           <Image alt={image.url} fill className="object-cover" src={image.url} />
                         </div>
-                        <div className="flex items-center justify-between text-sm">
+                        <div className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-2">
-                            {image.is_cover ? <Badge variant="success">Cover</Badge> : null}
+                            {image.is_cover ? <Badge variant="success" className="text-xs">Cover</Badge> : null}
                           </div>
                           <div className="flex items-center gap-2">
                             <Button
@@ -422,8 +422,9 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
                               size="sm"
                               type="button"
                               variant="outline"
+                              className="text-xs px-2"
                             >
-                              <Star className="mr-1 h-4 w-4" /> Cover
+                              <Star className="mr-1 h-3 w-3" /> Cover
                             </Button>
                             <Button
                               disabled={imageBusy === image.id}
@@ -453,16 +454,17 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
             </p>
           ) : null}
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
             <Button
               disabled={pending}
               onClick={() => router.push("/dashboard/products")}
               type="button"
               variant="ghost"
+              className="w-full sm:w-auto"
             >
               Cancelar
             </Button>
-            <Button disabled={pending} type="submit">
+            <Button disabled={pending} type="submit" className="w-full sm:w-auto">
               {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {isEdit ? "Guardar cambios" : "Crear producto"}
             </Button>

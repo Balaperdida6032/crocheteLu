@@ -16,8 +16,8 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 export function MainFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-6 sm:py-8">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
           <p>&copy; {new Date().getFullYear()} Made ByLu.</p>
           <p className="text-xs">
             Desarrollado por{" "}
@@ -31,9 +31,10 @@ export function MainFooter() {
             </Link>
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center gap-6 sm:gap-4">
           <Link className="group flex items-center gap-1 transition-all hover:text-foreground" href="mailto:hola@crochetelu.com">
             <MessageCircle className="h-5 w-5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12" />
+            <span className="sm:hidden text-xs">Contacto</span>
           </Link>
           <Link
             className="group transition-all hover:text-foreground"

@@ -55,22 +55,67 @@ export default async function ProductsDashboardPage({ searchParams }: { searchPa
   const rows = products ?? [];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 px-4 sm:space-y-8 sm:px-0">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Productos</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Productos</h1>
           <p className="text-sm text-muted-foreground">
             Gestiona el catalogo de Crochetelu, crea nuevos articulos y administra su disponibilidad.
           </p>
         </div>
-        <Button asChild>
+        <Button asChild className="w-full sm:w-auto">
           <Link href="/dashboard/products/new">
             <PlusCircle className="mr-2 h-4 w-4" /> Nuevo producto
           </Link>
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border">
+      {/* Vista móvil */}
+      <div className="block sm:hidden space-y-4">
+        {rows.length === 0 ? (
+          <div className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
+            No hay productos cargados todavia.
+          </div>
+        ) : (
+          rows.map((product) => {
+            const coverImage = product.images?.find((image) => image.is_cover) ?? null;
+            const categoryName = product.category?.name ?? "Sin categoria";
+            return (
+              <div key={product.id} className="rounded-lg border border-border p-4 space-y-3">
+                <div className="flex justify-between items-start">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium truncate">{product.title}</h3>
+                    <p className="text-xs text-muted-foreground">{currencyFormatter.format(product.price)}</p>
+                  </div>
+                  {product.active ? (
+                    <Badge variant="success" className="text-xs">Activo</Badge>
+                  ) : (
+                    <Badge variant="warning" className="text-xs">Inactivo</Badge>
+                  )}
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  <p>Categoría: {categoryName}</p>
+                  <p>Creado: {new Date(product.created_at).toLocaleDateString("es-AR")}</p>
+                  {coverImage ? (
+                    <p>Imagen principal disponible</p>
+                  ) : (
+                    <p>Sin imagen destacada</p>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <Button asChild size="sm" variant="outline" className="flex-1">
+                    <Link href={`/dashboard/products/${product.id}/edit`}>Editar</Link>
+                  </Button>
+                  <DeleteProductButton productId={product.id} productTitle={product.title} />
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Vista desktop */}
+      <div className="hidden sm:block overflow-hidden rounded-lg border border-border">
         <Table>
           <TableHeader>
             <TableRow>
