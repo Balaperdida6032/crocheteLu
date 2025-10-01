@@ -62,7 +62,7 @@ export function Header({
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
         {customLogo || defaultLogo}
         
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
           {navItems.map((item) => (
             <Link key={item.href} className="hover:text-foreground" href={item.href}>
               {item.label}
@@ -71,7 +71,7 @@ export function Header({
         </nav>
         
         {/* Menú móvil */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <Popover>
             <PopoverTrigger asChild>
               <Button size="sm" variant="ghost" className="p-2">
@@ -124,7 +124,7 @@ export function Header({
         </div>
         
         {/* Menú desktop */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           {customActions ? (
             customActions
           ) : showUserMenu && user ? (
