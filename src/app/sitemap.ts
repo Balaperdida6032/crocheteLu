@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createServerSupabaseClient()
+  const supabase = await createServerSupabaseClient()
   
   // Obtener productos activos para incluir en el sitemap
   const { data: products } = await supabase

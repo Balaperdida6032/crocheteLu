@@ -62,7 +62,7 @@ export default async function ColeccionPage({
   const activeFilter = searchParams?.activo ?? "todos";
   const order = searchParams?.orden ?? "recientes";
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();

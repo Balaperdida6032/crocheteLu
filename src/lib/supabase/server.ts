@@ -41,18 +41,20 @@ export const createServerSupabaseClient = async () => {
   });
 };
 
-export const createServerActionSupabaseClient = () => {
+export const createServerActionSupabaseClient = async () => {
   const { supabaseUrl, supabaseAnonKey } = resolveSupabaseConfig();
+  
+  const cookieStore = await cookies();
   
   return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
-        return cookies().getAll();
+        return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookies().set(name, value, options)
+            cookieStore.set(name, value, options)
           );
         } catch {
           // The `setAll` method was called from a Server Action.

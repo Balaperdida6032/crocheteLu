@@ -4,7 +4,7 @@ import { ProfileForm } from "@/components/profile/profile-form";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export default async function ProfilePage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();

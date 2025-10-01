@@ -15,7 +15,7 @@ const priceFormatter = new Intl.NumberFormat("es-UY", {
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "598091656595";
 
 export default async function ProductDetailPage({ params }: { params: { id: string } }) {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const {
     data: { session },

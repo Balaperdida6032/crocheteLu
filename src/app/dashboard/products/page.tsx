@@ -29,7 +29,7 @@ export default async function ProductsDashboardPage({ searchParams }: { searchPa
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [{ count }, { data: products, error }] = await Promise.all([
     supabase.from("products").select("id", { count: "exact", head: true }),

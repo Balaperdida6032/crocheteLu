@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export default async function NewProductPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data: categories } = await supabase
     .from("categories")
     .select("id, name")

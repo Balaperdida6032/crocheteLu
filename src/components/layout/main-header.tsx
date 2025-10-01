@@ -13,13 +13,13 @@ const navItems = [
 
 const signOut = async () => {
   "use server";
-  const supabase = createServerActionSupabaseClient();
+  const supabase = await createServerActionSupabaseClient();
   await supabase.auth.signOut();
   redirect("/login");
 };
 
 export async function MainHeader() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();

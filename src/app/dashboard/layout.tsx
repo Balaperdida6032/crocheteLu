@@ -19,7 +19,7 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -54,7 +54,7 @@ export default async function DashboardLayout({
   const signOut = async () => {
     "use server";
 
-    const actionClient = createServerActionSupabaseClient();
+    const actionClient = await createServerActionSupabaseClient();
     await actionClient.auth.signOut();
     redirect("/login");
   };

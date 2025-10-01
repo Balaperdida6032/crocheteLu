@@ -11,7 +11,7 @@ interface PageProps {
 }
 
 export default async function EditProductPage({ params }: PageProps) {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [{ data: categories }, { data: product, error }] = await Promise.all([
     supabase.from("categories").select("id, name").order("name", { ascending: true }),

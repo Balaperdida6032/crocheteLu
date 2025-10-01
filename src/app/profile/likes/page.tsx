@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/product/product-card";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export default async function ProfileLikesPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
