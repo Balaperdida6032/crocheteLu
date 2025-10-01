@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/product-card";
@@ -27,7 +27,7 @@ export default async function ColeccionPage({
 }) {
   const page = Math.max(1, Number(searchParams?.page ?? "1"));
   const categoryFilter = searchParams?.categoria ?? "todas";
-  const activeFilter = searchParams?.activo ?? "activos";
+  const activeFilter = "activos";
   const order = searchParams?.orden ?? "recientes";
 
   const supabase = createServerSupabaseClient();
@@ -96,12 +96,10 @@ export default async function ColeccionPage({
     const params = new URLSearchParams();
     const finalPage = next.page ?? String(page);
     const finalCategoria = next.categoria ?? categoryFilter;
-    const finalActivo = next.activo ?? activeFilter;
     const finalOrden = next.orden ?? order;
 
     if (finalPage && finalPage !== "1") params.set("page", finalPage);
     if (finalCategoria && finalCategoria !== "todas") params.set("categoria", finalCategoria);
-    if (finalActivo && finalActivo !== "activos") params.set("activo", finalActivo);
     if (finalOrden && finalOrden !== "recientes") params.set("orden", finalOrden);
 
     const queryString = params.toString();
@@ -197,12 +195,7 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
       }))
       .filter(({ items }) => items.length > 0),
   ];
-  const stateOptions: FilterOption[] = [
-    { value: "activos", label: "Activos" },
-    { value: "todos", label: "Todos" },
-  ];
-
-  const orderOptions: FilterOption[] = [
+    const orderOptions: FilterOption[] = [
     { value: "recientes", label: "Recientes" },
     { value: "precio-asc", label: "Precio ascendente" },
     { value: "precio-desc", label: "Precio descendente" },
@@ -212,16 +205,14 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
   if (categoryFilter !== "todas") {
     activeChips.push({ label: selectedCategoryLabel, href: buildUrl({ categoria: "todas", page: "1" }) });
   }
-  if (activeFilter !== "activos") {
-    const label = stateOptions.find((option) => option.value === activeFilter)?.label ?? activeFilter;
-    activeChips.push({ label, href: buildUrl({ activo: "activos", page: "1" }) });
+  ) });
   }
   if (order !== "recientes") {
     const label = orderOptions.find((option) => option.value === order)?.label ?? order;
     activeChips.push({ label, href: buildUrl({ orden: "recientes", page: "1" }) });
   }
 
-  const clearAllHref = buildUrl({ categoria: "todas", activo: "activos", orden: "recientes", page: "1" });
+  const clearAllHref = buildUrl({ categoria: "todas", orden: "recientes", page: "1" });
 
   return (
     <div className="rounded-xl border border-border bg-card/50 p-4 shadow-sm">
@@ -234,11 +225,7 @@ function Filters({ categories, categoryFilter, activeFilter, order, buildUrl }: 
         />
         <SegmentedControl
           label="Estado"
-          options={stateOptions}
-          value={activeFilter}
-          buildLink={(value) => buildUrl({ activo: value, page: "1" })}
-        />
-        <SegmentedControl
+           <SegmentedControl
           label="Orden"
           options={orderOptions}
           value={order}

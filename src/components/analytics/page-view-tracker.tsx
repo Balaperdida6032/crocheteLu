@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
@@ -31,7 +31,7 @@ export function PageViewTracker() {
           const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
           navigator.sendBeacon("/api/analytics/page-view", blob);
           return;
-        } catch (_error) {
+        } catch {
           // fallback to fetch
         }
       }
@@ -51,3 +51,5 @@ export function PageViewTracker() {
 
   return null;
 }
+
+

@@ -1,9 +1,10 @@
-import Link from "next/link";
-import type { User } from "@supabase/supabase-js";
+﻿import Link from "next/link";
+import Image from "next/image";
+import { redirect } from "next/navigation";
 
-import { UserMenu } from "@/components/layout/user-menu";
 import { Button } from "@/components/ui/button";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { createServerActionSupabaseClient, createServerSupabaseClient } from "@/lib/supabase/server";
 
 const navItems = [
   { href: "/coleccion", label: "Coleccion" },
@@ -11,59 +12,11 @@ const navItems = [
   { href: "/#preguntas", label: "Preguntas frecuentes" },
 ];
 
-const ADMIN_KEYWORDS = ["admin", "administrator", "administrador", "superuser"];
-
-const isBooleanTrue = (value: unknown) => {
-  if (value === true) return true;
-  if (typeof value === "string") {
-    const normalized = value.trim().toLowerCase();
-    return normalized === "true" || normalized === "1";
-  }
-  if (typeof value === "number") {
-    return value === 1;
-  }
-  return false;
-};
-
-const containsAdminKeyword = (value: unknown): boolean => {
-  if (!value) return false;
-  if (typeof value === "string") {
-    const normalized = value.toLowerCase();
-    return ADMIN_KEYWORDS.some((keyword) => normalized.includes(keyword));
-  }
-  if (Array.isArray(value)) {
-    return value.some((item) => containsAdminKeyword(item));
-  }
-  if (typeof value === "object") {
-    return Object.values(value as Record<string, unknown>).some((entry) => containsAdminKeyword(entry));
-  }
-  return false;
-};
-
-const isUserAdmin = (user: User | undefined) => {
-  if (!user) {
-    return false;
-  }
-
-  const booleanFlags = [
-    user.app_metadata?.is_admin,
-    user.user_metadata?.is_admin,
-    user.app_metadata?.admin,
-    user.user_metadata?.admin,
-  ];
-
-  if (booleanFlags.some(isBooleanTrue)) {
-    return true;
-  }
-
-  const metadataCandidates: unknown[] = [
-    user.app_metadata,
-    user.user_metadata,
-    (user.app_metadata?.claims as Record<string, unknown> | undefined) ?? null,
-    (user.user_metadata?.claims as Record<string, unknown> | undefined) ?? null,
-  ];
-
-  return metadataCandidates.some((candidate) => containsAdminKeyword(candidate));
+const signOut = async () => {
+  "use server";
+  const supabase = createServerActionSupabaseClient();
+  await supabase.auth.signOut();
+  redirect("/login");
 };
 
 export async function MainHeader() {
@@ -73,7 +26,6 @@ export async function MainHeader() {
   } = await supabase.auth.getSession();
 
   const user = session?.user;
-
   const avatarUrl =
     (user?.user_metadata?.avatar_url as string | undefined) ??
     (user?.user_metadata?.picture as string | undefined) ??
@@ -82,9 +34,7 @@ export async function MainHeader() {
     (user?.user_metadata?.display_name as string | undefined)?.trim() ??
     (user?.user_metadata?.full_name as string | undefined)?.trim() ??
     user?.email ?? "Perfil";
-  const email = user?.email ?? "";
-
-  const isAdmin = isUserAdmin(user);
+  const avatarFallback = displayName.slice(0, 1).toUpperCase();
 
   return (
     <header className="border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -100,12 +50,47 @@ export async function MainHeader() {
           ))}
         </nav>
         {user ? (
-          <UserMenu
-            avatarUrl={avatarUrl}
-            displayName={displayName}
-            email={email}
-            isAdmin={isAdmin}
-          />
+          <Popover>
+            <PopoverTrigger asChild>
+              <button className="flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-left text-sm font-medium text-foreground hover:bg-muted/70">
+                <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-border bg-muted">
+                  {avatarUrl ? (
+                    <Image alt={displayName} height={36} src={avatarUrl} width={36} />
+                  ) : (
+                    <span className="text-sm font-semibold uppercase text-muted-foreground">{avatarFallback}</span>
+                  )}
+                </div>
+                <div className="hidden sm:flex sm:flex-col">
+                  <span>{displayName}</span>
+                  <span className="text-xs text-muted-foreground">{user.email}</span>
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-56 p-0" sideOffset={12}>
+              <div className="flex flex-col gap-1 p-3 text-sm">
+                <p className="text-xs font-semibold text-muted-foreground">Hola, {displayName}</p>
+                <p className="text-xs text-muted-foreground">Gestiona tu cuenta</p>
+              </div>
+              <div className="flex flex-col">
+                <Link className="px-3 py-2 text-sm hover:bg-muted" href="/profile">
+                  Perfil
+                </Link>
+                <Link className="px-3 py-2 text-sm hover:bg-muted" href="/profile/likes">
+                  Me gustas
+                </Link>
+                <Link className="px-3 py-2 text-sm hover:bg-muted" href="/dashboard">
+                  Dashboard
+                </Link>
+              </div>
+              <div className="border-t border-border p-3">
+                <form action={signOut}>
+                  <Button className="w-full" type="submit" variant="destructive">
+                    Cerrar sesion
+                  </Button>
+                </form>
+              </div>
+            </PopoverContent>
+          </Popover>
         ) : (
           <Button asChild size="sm" variant="outline">
             <Link href="/login">Iniciar sesion</Link>
