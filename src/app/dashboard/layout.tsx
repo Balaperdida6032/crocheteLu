@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { isUserAdmin } from "@/lib/utils";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-
-const ADMIN_ROLE = "admin";
 
 export default async function DashboardLayout({
   children,
@@ -18,26 +17,10 @@ export default async function DashboardLayout({
     redirect("/login?redirect=/dashboard");
   }
 
-  const metadataRole =
-    (session.user.app_metadata?.role as string | undefined) ??
-    (session.user.user_metadata?.role as string | undefined) ??
-    null;
+  // Verificar si el usuario es admin usando función centralizada
+  const isAdmin = isUserAdmin(session.user);
 
-  let role = metadataRole;
-
-  if (!role) {
-    const { data, error } = await supabase
-      .from("users")
-      .select("role")
-      .eq("id", session.user.id)
-      .single();
-
-    if (!error && data?.role) {
-      role = data.role as string;
-    }
-  }
-
-  if (role !== ADMIN_ROLE) {
+  if (!isAdmin) {
     redirect("/");
   }
 

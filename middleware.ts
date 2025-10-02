@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 import type { Database } from "@/lib/supabase/types";
+import { isUserAdmin } from "@/lib/utils";
 
 const ADMIN_ROLE = "admin";
 
@@ -42,11 +43,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  const role =
-    (session.user.app_metadata?.role as string | undefined) ??
-    (session.user.user_metadata?.role as string | undefined);
+  // Verificar si el usuario es admin usando función centralizada
+  const isAdmin = isUserAdmin(session.user);
 
-  if (role !== ADMIN_ROLE) {
+  if (!isAdmin) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
