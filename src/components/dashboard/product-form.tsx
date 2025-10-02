@@ -110,9 +110,13 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
   const productId = defaultValues?.id;
   const isEdit = mode === "edit" && Boolean(productId);
 
-  const supabaseClient = useMemo(() => createClientSupabase(), []);
+  const supabaseClient = createClientSupabase();
 
   const groupedCategories = useMemo(() => {
+    if (!categories || categories.length === 0) {
+      return new Map<string, CategoryOption[]>();
+    }
+    
     const groups = new Map<string, CategoryOption[]>();
     categories.forEach((category) => {
       const group = resolveCategoryGroup(category.name);
@@ -405,6 +409,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
                 <h3 className="text-sm font-semibold text-muted-foreground">Imagenes actuales</h3>
                 <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {existingImages
+                    .slice()
                     .sort((a, b) => a.sort_order - b.sort_order)
                     .map((image) => (
                       <div key={image.id} className="flex flex-col gap-3 rounded-lg border border-border p-3">
