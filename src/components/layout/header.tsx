@@ -163,9 +163,11 @@ export function Header({
                   )}
                 </div>
                 <div className="border-t border-border p-3">
-                  <Button asChild className="w-full" variant="destructive">
-                    <Link href="/logout">Cerrar sesión</Link>
-                  </Button>
+                  <form action="/logout" method="POST">
+                    <Button type="submit" className="w-full" variant="destructive">
+                      Cerrar sesión
+                    </Button>
+                  </form>
                 </div>
               </PopoverContent>
             </Popover>
