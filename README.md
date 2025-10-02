@@ -34,3 +34,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## CrocheteLu
+
+CrocheteLu es una plataforma de e-commerce especializada en productos de crochet, desarrollada con Next.js 15, React 19, TypeScript y Supabase.
+
+### Características principales
+- Catálogo de productos de crochet
+- Sistema de autenticación con Supabase
+- Dashboard administrativo
+- Sistema de favoritos
+- Responsive design con Tailwind CSS
+
+### Última actualización
+- Deployment optimizado para Vercel
+- Configuración de permisos de git actualizada
