@@ -41,16 +41,15 @@ export function PageViewTracker() {
         };
 
         // Enviar a Supabase
-        // Temporalmente comentado hasta que se configure la tabla en Supabase
-        // const { error } = await supabase
-        //   .from('page_views')
-        //   .insert([pageData]);
+        const { error } = await supabase
+          .from('page_views')
+          .insert([pageData]);
 
-        // if (error) {
-        //   console.error('Error tracking page view:', error);
-        // } else {
-        //   console.log('Page view tracked successfully');
-        // }
+        if (error) {
+          console.error('Error tracking page view:', error);
+        } else {
+          console.log('Page view tracked successfully');
+        }
       } catch (error) {
         console.error('Error in page view tracking:', error);
       }

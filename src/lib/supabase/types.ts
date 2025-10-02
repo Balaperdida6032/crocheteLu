@@ -201,6 +201,88 @@ export type Database = {
           { foreignKeyName: "order_items_product_id_fkey"; columns: ["product_id"]; referencedRelation: "products"; referencedColumns: ["id"] }
         ];
       };
+      page_views: {
+        Row: {
+          id: string;
+          page_url: string;
+          page_title: string | null;
+          referrer: string | null;
+          user_agent: string | null;
+          timestamp: string;
+          session_id: string | null;
+          user_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          page_url: string;
+          page_title?: string | null;
+          referrer?: string | null;
+          user_agent?: string | null;
+          timestamp?: string;
+          session_id?: string | null;
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          page_url?: string;
+          page_title?: string | null;
+          referrer?: string | null;
+          user_agent?: string | null;
+          timestamp?: string;
+          session_id?: string | null;
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "page_views_user_id_fkey"; columns: ["user_id"]; referencedRelation: "users"; referencedColumns: ["id"] }
+        ];
+      };
+      user_interactions: {
+        Row: {
+          id: string;
+          event_type: string;
+          element_type: string | null;
+          element_id: string | null;
+          element_text: string | null;
+          page_url: string;
+          timestamp: string;
+          session_id: string | null;
+          user_id: string | null;
+          metadata: Json | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          event_type: string;
+          element_type?: string | null;
+          element_id?: string | null;
+          element_text?: string | null;
+          page_url: string;
+          timestamp?: string;
+          session_id?: string | null;
+          user_id?: string | null;
+          metadata?: Json | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          event_type?: string;
+          element_type?: string | null;
+          element_id?: string | null;
+          element_text?: string | null;
+          page_url?: string;
+          timestamp?: string;
+          session_id?: string | null;
+          user_id?: string | null;
+          metadata?: Json | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "user_interactions_user_id_fkey"; columns: ["user_id"]; referencedRelation: "users"; referencedColumns: ["id"] }
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
