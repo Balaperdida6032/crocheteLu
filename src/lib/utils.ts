@@ -20,13 +20,13 @@ export const ADMIN_EMAILS = [
  */
 export function isUserAdmin(user: {
   email?: string | null;
-  user_metadata?: Record<string, any>;
-  app_metadata?: Record<string, any>;
+  user_metadata?: Record<string, unknown>;
+  app_metadata?: Record<string, unknown>;
 }): boolean {
   if (!user?.email) return false;
 
   // Verificar por email específico
-  if (ADMIN_EMAILS.includes(user.email as any)) {
+  if (ADMIN_EMAILS.includes(user.email as (typeof ADMIN_EMAILS)[number])) {
     return true;
   }
 

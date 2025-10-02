@@ -16,7 +16,7 @@ export async function MainHeader() {
   const user = session?.user;
   
   // Verificar si el usuario es admin usando función centralizada
-  const isAdmin = isUserAdmin(user);
+  const isAdmin = user ? isUserAdmin(user) : false;
 
   return (
     <Header 
