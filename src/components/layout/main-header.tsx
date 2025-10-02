@@ -1,4 +1,5 @@
 ﻿import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { isUserAdmin } from "@/lib/utils";
 import { Header, type HeaderNavItem } from "./header";
 
 const navItems: HeaderNavItem[] = [
@@ -14,11 +15,8 @@ export async function MainHeader() {
 
   const user = session?.user;
   
-  // Verificar si el usuario es admin
-  const isAdmin = user?.user_metadata?.role === 'admin' || 
-                  user?.user_metadata?.is_admin === true ||
-                  user?.email === 'bartaburuagustin@gmail.com' ||
-                  user?.email === 'lsouto991@gmail.com';
+  // Verificar si el usuario es admin usando función centralizada
+  const isAdmin = isUserAdmin(user);
 
   return (
     <Header 

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { AnalyticsChart } from "@/components/dashboard/analytics-chart";
+import { isUserAdmin } from "@/lib/utils";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage() {
@@ -13,11 +14,8 @@ export default async function DashboardPage() {
     redirect("/login?redirect=/dashboard");
   }
 
-  // Verificar si el usuario es admin usando la misma lógica que el header
-  const isAdmin = session.user.user_metadata?.role === 'admin' || 
-                  session.user.user_metadata?.is_admin === true ||
-                  session.user.email === 'bartaburuagustin@gmail.com' ||
-                  session.user.email === 'admin@crochetelu.com';
+  // Verificar si el usuario es admin usando función centralizada
+  const isAdmin = isUserAdmin(session.user);
 
   if (!isAdmin) {
     redirect("/");
