@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -93,7 +93,10 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
   const [pending, startTransition] = useTransition();
   const [formError, setFormError] = useState<string | null>(null);
   const [files, setFiles] = useState<File[]>([]);
-  const [existingImages, setExistingImages] = useState<ExistingProductImage[]>(defaultValues?.images ?? []);
+  const [existingImages, setExistingImages] = useState<ExistingProductImage[]>(() => {
+    const images = defaultValues?.images ?? [];
+    return Array.isArray(images) ? images : [];
+  });
   const [imageBusy, setImageBusy] = useState<string | null>(null);
 
   const form = useForm<ProductFormValues>({
@@ -112,7 +115,8 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
 
   const supabaseClient = createClientSupabase();
 
-  const groupedCategories = useMemo(() => {
+  // Simplificar el agrupamiento de categorías para evitar bucles infinitos
+  const groupedCategories = (() => {
     if (!categories || categories.length === 0) {
       return new Map<string, CategoryOption[]>();
     }
@@ -126,7 +130,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
       groups.get(group)!.push(category);
     });
     return groups;
-  }, [categories]);
+  })();
 
   const handleSubmit = form.handleSubmit((values) => {
     setFormError(null);
@@ -251,7 +255,10 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
         return;
       }
 
-      setExistingImages((prev) => prev.filter((img) => img.id !== image.id));
+      setExistingImages((prev) => {
+        const filtered = prev.filter((img) => img.id !== image.id);
+        return filtered;
+      });
     } finally {
       setImageBusy(null);
     }
@@ -273,9 +280,10 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
         return;
       }
 
-      setExistingImages((prev) =>
-        prev.map((img) => ({ ...img, is_cover: img.id === image.id })),
-      );
+      setExistingImages((prev) => {
+        const updated = prev.map((img) => ({ ...img, is_cover: img.id === image.id }));
+        return updated;
+      });
     } finally {
       setImageBusy(null);
     }
@@ -340,7 +348,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="none">Sin categoria</SelectItem>
-                      {[...groupedCategories.entries()].map(([groupName, items]) => (
+                      {Array.from(groupedCategories.entries()).map(([groupName, items]) => (
                         <SelectGroup key={groupName}>
                           <SelectLabel>{groupName}</SelectLabel>
                           {items.map((category) => (
@@ -409,7 +417,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
                 <h3 className="text-sm font-semibold text-muted-foreground">Imagenes actuales</h3>
                 <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {existingImages
-                    .slice()
+                    .map((image) => ({ ...image }))
                     .sort((a, b) => a.sort_order - b.sort_order)
                     .map((image) => (
                       <div key={image.id} className="flex flex-col gap-3 rounded-lg border border-border p-3">
