@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type { Session } from "@supabase/supabase-js";
 
 import { createRouteSupabaseClient } from "@/lib/supabase/route";
+import { isUserAdmin } from "@/lib/utils";
 
 interface AdminCheck {
   response: NextResponse | null;
@@ -33,30 +34,16 @@ export const requireAdminSession = async (): Promise<AdminCheck> => {
     };
   }
 
-  let role =
-    (session.user.app_metadata?.role as string | undefined) ??
-    (session.user.user_metadata?.role as string | undefined) ??
-    null;
+  // Usar la función centralizada para verificar si es admin
+  const isAdmin = isUserAdmin(session.user);
 
-  if (role !== "admin") {
-    const { data: record } = await supabase
-      .from("users")
-      .select("role")
-      .eq("id", session.user.id)
-      .single();
-
-    if (record?.role) {
-      role = record.role as string;
-    }
-  }
-
-  if (role !== "admin") {
+  if (!isAdmin) {
     return {
       response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
       session,
-      role,
+      role: null,
     };
   }
 
-  return { response: null, session, role };
+  return { response: null, session, role: "admin" };
 };
