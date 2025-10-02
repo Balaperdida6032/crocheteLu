@@ -12,3 +12,4 @@ export default function Error({
   return <ErrorBoundary error={error} reset={reset} />;
 }
 
+
