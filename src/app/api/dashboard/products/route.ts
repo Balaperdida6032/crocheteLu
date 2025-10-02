@@ -19,21 +19,37 @@ export async function POST(request: Request) {
     return check.response;
   }
 
-  const json = await request.json().catch(() => null);
+  const json = await request.json().catch((error) => {
+    console.error("Failed to parse JSON:", error);
+    return null;
+  });
+  
   if (!json) {
     return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
   }
 
-  const parsed = payloadSchema.safeParse({
+  console.log("Received JSON payload:", JSON.stringify(json, null, 2));
+
+  const processedData = {
     ...json,
     price: typeof json.price === "number" ? json.price : Number(json.price),
     category_id: json.category_id ?? null,
     description: json.description ?? null,
-  });
+  };
+
+  console.log("Processed data for validation:", JSON.stringify(processedData, null, 2));
+
+  const parsed = payloadSchema.safeParse(processedData);
 
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.flatten().fieldErrors }, { status: 400 });
+    console.error("Zod validation failed:", JSON.stringify(parsed.error.flatten(), null, 2));
+    return NextResponse.json({ 
+      error: "Validation failed", 
+      details: parsed.error.flatten().fieldErrors 
+    }, { status: 400 });
   }
+
+  console.log("Validation successful, proceeding with insert...");
 
   const supabase = await createRouteSupabaseClient();
   const { data, error } = await supabase
@@ -43,8 +59,11 @@ export async function POST(request: Request) {
     .single();
 
   if (error) {
+    console.error("Supabase insert error:", error);
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
+
+  console.log("Product created successfully:", data);
 
   revalidatePath("/dashboard/products");
 
