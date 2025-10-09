@@ -111,20 +111,24 @@ export async function DELETE(
       const { createSupabaseAdminClient } = await import("@/lib/supabase/admin");
       const adminClient = createSupabaseAdminClient();
       
-      // Extraer el path del URL (asumiendo formato: https://domain.com/storage/v1/object/public/bucket/path)
+      // Extraer el path del URL sin incluir el bucket
+      // Formato: https://domain.com/storage/v1/object/public/product-images/products/uuid/imagen.jpg
+      // Resultado esperado: products/uuid/imagen.jpg
       const pathsToDelete = images
         .map(img => {
-          // Extraer el path del URL de Supabase Storage
           const urlParts = img.url.split('/storage/v1/object/public/');
           if (urlParts.length > 1) {
-            return urlParts[1]; // Esto debería ser "bucket/path"
+            const fullPath = urlParts[1]; // "product-images/products/uuid/imagen.jpg"
+            // Remover el bucket del path
+            const pathWithoutBucket = fullPath.replace(`${bucket}/`, '');
+            return pathWithoutBucket; // "products/uuid/imagen.jpg"
           }
           return null;
         })
         .filter((path): path is string => Boolean(path));
 
       if (pathsToDelete.length > 0) {
-        console.log(`Attempting to delete ${pathsToDelete.length} images from storage:`, pathsToDelete);
+        console.log(`Attempting to delete ${pathsToDelete.length} images from bucket "${bucket}":`, pathsToDelete);
         
         const { error: storageError } = await adminClient.storage
           .from(bucket)
@@ -158,16 +162,18 @@ export async function DELETE(
       try {
         const pathsToDelete = images
           .map(img => {
-            // Extraer el path del URL de Supabase Storage
             const urlParts = img.url.split('/storage/v1/object/public/');
             if (urlParts.length > 1) {
-              return urlParts[1]; // Esto debería ser "bucket/path"
+              const fullPath = urlParts[1];
+              const pathWithoutBucket = fullPath.replace(`${bucket}/`, '');
+              return pathWithoutBucket;
             }
             return null;
           })
           .filter((path): path is string => Boolean(path));
 
         if (pathsToDelete.length > 0) {
+          console.log(`Attempting fallback deletion from bucket "${bucket}":`, pathsToDelete);
           const { error: storageError } = await supabase.storage
             .from(bucket)
             .remove(pathsToDelete);
