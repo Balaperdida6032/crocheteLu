@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Colección de Crochet",
@@ -48,6 +49,7 @@ type SearchParams = {
   categoria?: string;
   activo?: string;
   orden?: OrderOption;
+  busqueda?: string;
 };
 
 type CategoryOption = { id: string; name: string };
@@ -61,6 +63,7 @@ export default async function ColeccionPage({
   const categoryFilter = searchParams?.categoria ?? "todas";
   const activeFilter = searchParams?.activo ?? "todos";
   const order = searchParams?.orden ?? "recientes";
+  const searchQuery = searchParams?.busqueda ?? "";
 
   const supabase = await createServerSupabaseClient();
   const {
@@ -87,6 +90,11 @@ export default async function ColeccionPage({
 
   if (categoryFilter !== "todas") {
     query = query.eq("category_id", categoryFilter);
+  }
+
+  if (searchQuery.trim()) {
+    const searchPattern = `%${searchQuery}%`;
+    query = query.or(`title.ilike.${searchPattern},description.ilike.${searchPattern}`);
   }
 
   if (order === "precio-asc") {
@@ -129,10 +137,12 @@ export default async function ColeccionPage({
     const finalPage = next.page ?? String(page);
     const finalCategoria = next.categoria ?? categoryFilter;
     const finalOrden = next.orden ?? order;
+    const finalBusqueda = next.busqueda ?? searchQuery;
 
     if (finalPage && finalPage !== "1") params.set("page", finalPage);
     if (finalCategoria && finalCategoria !== "todas") params.set("categoria", finalCategoria);
     if (finalOrden && finalOrden !== "recientes") params.set("orden", finalOrden);
+    if (finalBusqueda && finalBusqueda.trim()) params.set("busqueda", finalBusqueda.trim());
 
     const queryString = params.toString();
     return `/coleccion${queryString ? `?${queryString}` : ""}`;
@@ -154,6 +164,12 @@ export default async function ColeccionPage({
         categories={categories ?? []}
         categoryFilter={categoryFilter}
         order={order}
+        searchQuery={searchQuery}
+        currentParams={{
+          page: String(page),
+          categoria: categoryFilter,
+          orden: order,
+        }}
       />
 
       <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -193,10 +209,16 @@ interface FiltersProps {
   categories: CategoryOption[];
   categoryFilter: string;
   order: string;
+  searchQuery: string;
   buildUrl: (next: Partial<SearchParams>) => string;
+  currentParams: {
+    page: string;
+    categoria: string;
+    orden: OrderOption;
+  };
 }
 
-function Filters({ categories, categoryFilter, order, buildUrl }: FiltersProps) {
+function Filters({ categories, categoryFilter, order, searchQuery, buildUrl, currentParams }: FiltersProps) {
   const selectedCategoryLabel =
     categoryFilter === "todas"
       ? "Todas"
@@ -242,12 +264,19 @@ function Filters({ categories, categoryFilter, order, buildUrl }: FiltersProps) 
     const label = orderOptions.find((option) => option.value === order)?.label ?? order;
     activeChips.push({ label, href: buildUrl({ orden: "recientes", page: "1" }) });
   }
+  if (searchQuery.trim()) {
+    activeChips.push({ label: `Búsqueda: "${searchQuery}"`, href: buildUrl({ busqueda: "", page: "1" }) });
+  }
 
-  const clearAllHref = buildUrl({ categoria: "todas", orden: "recientes", page: "1" });
+  const clearAllHref = buildUrl({ categoria: "todas", orden: "recientes", busqueda: "", page: "1" });
 
   return (
     <div className="rounded-xl border border-border bg-card/50 p-3 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+        <SearchInput
+          defaultValue={searchQuery}
+          currentParams={currentParams}
+        />
         <CategoryFilterButton
           currentValue={categoryFilter}
           buildUrl={(value) => buildUrl({ categoria: value, page: "1" })}
@@ -387,7 +416,7 @@ function ActiveFilterChips({ chips, clearHref }: { chips: FilterChip[]; clearHre
           variant="outline"
           className="rounded-full border-border px-3 py-1"
         >
-          <Link href={chip.href}>{chip.label} ?</Link>
+          <Link href={chip.href}>{chip.label} ✕</Link>
         </Button>
       ))}
       <Separator orientation="vertical" className="h-4" />
@@ -397,6 +426,49 @@ function ActiveFilterChips({ chips, clearHref }: { chips: FilterChip[]; clearHre
     </div>
   );
 }
+
+function SearchInput({
+  defaultValue,
+  currentParams,
+}: {
+  defaultValue: string;
+  currentParams: {
+    page: string;
+    categoria: string;
+    orden: OrderOption;
+  };
+}) {
+  async function handleSearch(formData: FormData) {
+    "use server";
+    const search = formData.get("search") as string;
+    const params = new URLSearchParams();
+    
+    if (currentParams.page && currentParams.page !== "1") params.set("page", currentParams.page);
+    if (currentParams.categoria && currentParams.categoria !== "todas") params.set("categoria", currentParams.categoria);
+    if (currentParams.orden && currentParams.orden !== "recientes") params.set("orden", currentParams.orden);
+    if (search && search.trim()) params.set("busqueda", search.trim());
+    
+    const queryString = params.toString();
+    const url = `/coleccion${queryString ? `?${queryString}` : ""}`;
+    redirect(url);
+  }
+
+  return (
+    <form
+      action={handleSearch}
+      className="w-full sm:flex-1 sm:min-w-[200px]"
+    >
+      <input
+        type="search"
+        name="search"
+        defaultValue={defaultValue}
+        placeholder="Buscar productos..."
+        className="w-full rounded-full border border-border bg-background px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+      />
+    </form>
+  );
+}
+
 function Pagination({
   currentPage,
   totalPages,

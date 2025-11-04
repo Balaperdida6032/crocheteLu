@@ -175,7 +175,7 @@ export function AnalyticsChart() {
     <div className="space-y-6">
       {/* Estadísticas principales */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-white">
+        <div className="bg-primary rounded-lg p-4 text-primary-foreground">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm opacity-90">Total Vistas</p>
@@ -185,7 +185,7 @@ export function AnalyticsChart() {
           </div>
         </div>
         
-        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-lg p-4 text-white">
+        <div className="bg-primary rounded-lg p-4 text-primary-foreground">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm opacity-90">Total Me Gusta</p>
@@ -195,7 +195,7 @@ export function AnalyticsChart() {
           </div>
         </div>
         
-        <div className="bg-gradient-to-r from-indigo-500 to-pink-600 rounded-lg p-4 text-white">
+        <div className="bg-primary rounded-lg p-4 text-primary-foreground">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm opacity-90">Promedio Vistas/Día</p>
@@ -205,7 +205,7 @@ export function AnalyticsChart() {
           </div>
         </div>
         
-        <div className="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-4 text-white">
+        <div className="bg-primary rounded-lg p-4 text-primary-foreground">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm opacity-90">Promedio Likes/Día</p>
@@ -217,7 +217,7 @@ export function AnalyticsChart() {
       </div>
 
       {/* Gráfico de líneas */}
-      <div className="bg-white rounded-lg p-6 shadow-sm border">
+      <div className="bg-secondary/50 rounded-lg p-6 shadow-sm border">
         <h3 className="text-lg font-semibold mb-4">Vistas y Me Gusta (Últimos 30 días)</h3>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data}>
@@ -237,25 +237,25 @@ export function AnalyticsChart() {
             <Line 
               type="monotone" 
               dataKey="views" 
-              stroke="#ec4899" 
+              stroke="#059669" 
               strokeWidth={3}
-              dot={{ fill: '#ec4899', strokeWidth: 2, r: 4 }}
-              activeDot={{ r: 6, stroke: '#ec4899', strokeWidth: 2 }}
+              dot={{ fill: '#059669', strokeWidth: 2, r: 4 }}
+              activeDot={{ r: 6, stroke: '#059669', strokeWidth: 2 }}
             />
             <Line 
               type="monotone" 
               dataKey="likes" 
-              stroke="#8b5cf6" 
+              stroke="#16a34a" 
               strokeWidth={3}
-              dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
-              activeDot={{ r: 6, stroke: '#8b5cf6', strokeWidth: 2 }}
+              dot={{ fill: '#16a34a', strokeWidth: 2, r: 4 }}
+              activeDot={{ r: 6, stroke: '#16a34a', strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
       {/* Gráfico de barras */}
-      <div className="bg-white rounded-lg p-6 shadow-sm border">
+      <div className="bg-secondary/50 rounded-lg p-6 shadow-sm border">
         <h3 className="text-lg font-semibold mb-4">Comparación Semanal</h3>
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={data.slice(-7)}>
@@ -272,8 +272,8 @@ export function AnalyticsChart() {
                 name === 'views' ? 'Vistas' : 'Me Gusta'
               ]}
             />
-            <Bar dataKey="views" fill="#ec4899" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="likes" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="views" fill="#059669" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="likes" fill="#16a34a" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

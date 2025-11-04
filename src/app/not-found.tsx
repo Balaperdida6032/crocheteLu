@@ -4,13 +4,13 @@ import { Home, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 flex items-center justify-center px-6">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-stone-50 flex items-center justify-center px-6">
       <div className="max-w-md w-full text-center space-y-8">
         {/* Ícono 404 con animación */}
         <div className="relative">
-          <div className="absolute inset-0 bg-pink-100 rounded-full animate-pulse opacity-30"></div>
-          <div className="relative bg-gradient-to-r from-pink-500 to-purple-600 rounded-full p-8 mx-auto w-32 h-32 flex items-center justify-center">
-            <span className="text-4xl font-bold text-white">404</span>
+          <div className="absolute inset-0 bg-green-100 rounded-full animate-pulse opacity-30"></div>
+          <div className="relative bg-primary rounded-full p-8 mx-auto w-32 h-32 flex items-center justify-center">
+            <span className="text-4xl font-bold text-primary-foreground">404</span>
           </div>
         </div>
 
@@ -29,7 +29,7 @@ export default function NotFound() {
 
         {/* Botones de acción */}
         <div className="flex flex-col sm:flex-row gap-3">
-          <Button asChild className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white">
+          <Button asChild className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/">
               <Home className="w-4 h-4 mr-2" />
               Ir al inicio
@@ -46,13 +46,13 @@ export default function NotFound() {
         {/* Navegación adicional */}
         <div className="pt-4 border-t border-gray-200">
           <div className="flex flex-wrap justify-center gap-4 text-sm">
-            <Link href="/coleccion" className="text-pink-600 hover:text-pink-700 underline">
+            <Link href="/coleccion" className="text-primary hover:text-primary/90 underline">
               Colección
             </Link>
-            <Link href="/pedido" className="text-pink-600 hover:text-pink-700 underline">
+            <Link href="/pedido" className="text-primary hover:text-primary/90 underline">
               Realizar Pedido
             </Link>
-            <Link href="https://wa.me/598091656595" className="text-pink-600 hover:text-pink-700 underline" target="_blank" rel="noopener noreferrer">
+            <Link href="https://wa.me/598091656595" className="text-primary hover:text-primary/90 underline" target="_blank" rel="noopener noreferrer">
               Contacto
             </Link>
           </div>

@@ -20,7 +20,7 @@ export default function GlobalError({
   return (
     <html>
       <body>
-        <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 flex items-center justify-center px-6">
+        <div className="min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-stone-50 flex items-center justify-center px-6">
           <div className="max-w-md w-full text-center space-y-8">
             {/* Ícono de error con animación */}
             <div className="relative">
@@ -62,7 +62,7 @@ export default function GlobalError({
             <div className="flex flex-col sm:flex-row gap-3">
               <Button
                 onClick={reset}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white"
+                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 <RefreshCw className="w-4 h-4 mr-2" />
                 Intentar de nuevo
@@ -81,7 +81,7 @@ export default function GlobalError({
                 ¿Necesitas ayuda? Contáctanos por{" "}
                 <Link 
                   href="https://wa.me/598091656595" 
-                  className="text-pink-600 hover:text-pink-700 underline"
+                  className="text-primary hover:text-primary/90 underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -46,45 +46,45 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative border-b border-border bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 overflow-hidden">
+      <section className="relative border-b border-border bg-gradient-to-br from-green-50 via-amber-50 to-stone-50 overflow-hidden">
         {/* Elementos decorativos de fondo */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Patrones de crochet decorativos */}
           <div className="absolute top-16 left-8 animate-fade-in-slow">
-            <div className="w-12 h-12 border-3 border-pink-200 rounded-full opacity-50"></div>
-            <div className="w-8 h-8 border-3 border-purple-200 rounded-full absolute -top-1 -right-1 opacity-40"></div>
+            <div className="w-12 h-12 border-3 border-green-200 rounded-full opacity-50"></div>
+            <div className="w-8 h-8 border-3 border-amber-200 rounded-full absolute -top-1 -right-1 opacity-40"></div>
           </div>
           
           <div className="absolute top-32 right-12 animate-fade-in-slow" style={{ animationDelay: '0.3s' }}>
-            <div className="w-16 h-16 border-3 border-indigo-200 rounded-full opacity-45"></div>
-            <div className="w-6 h-6 border-3 border-pink-200 rounded-full absolute -bottom-1 -left-1 opacity-55"></div>
+            <div className="w-16 h-16 border-3 border-green-300 rounded-full opacity-45"></div>
+            <div className="w-6 h-6 border-3 border-amber-200 rounded-full absolute -bottom-1 -left-1 opacity-55"></div>
           </div>
           
           <div className="absolute bottom-20 left-12 animate-fade-in-slow" style={{ animationDelay: '0.6s' }}>
-            <div className="w-10 h-10 border-3 border-purple-200 rounded-full opacity-40"></div>
-            <div className="w-7 h-7 border-3 border-indigo-200 rounded-full absolute -top-1 -right-1 opacity-50"></div>
+            <div className="w-10 h-10 border-3 border-green-200 rounded-full opacity-40"></div>
+            <div className="w-7 h-7 border-3 border-amber-300 rounded-full absolute -top-1 -right-1 opacity-50"></div>
           </div>
           
           <div className="absolute bottom-32 right-8 animate-fade-in-slow" style={{ animationDelay: '0.9s' }}>
-            <div className="w-14 h-14 border-3 border-pink-200 rounded-full opacity-35"></div>
-            <div className="w-5 h-5 border-3 border-purple-200 rounded-full absolute -bottom-1 -right-1 opacity-60"></div>
+            <div className="w-14 h-14 border-3 border-green-300 rounded-full opacity-35"></div>
+            <div className="w-5 h-5 border-3 border-amber-200 rounded-full absolute -bottom-1 -right-1 opacity-60"></div>
           </div>
 
           {/* Iconos de crochet flotantes */}
           <div className="absolute top-1/4 left-1/6 animate-float">
-            <Circle className="w-6 h-6 text-pink-300 opacity-50" />
+            <Circle className="w-6 h-6 text-green-400 opacity-50" />
           </div>
           
           <div className="absolute top-1/3 right-1/4 animate-float" style={{ animationDelay: '0.5s' }}>
-            <Scissors className="w-5 h-5 text-purple-300 opacity-40" />
+            <Scissors className="w-5 h-5 text-green-500 opacity-40" />
           </div>
           
           <div className="absolute bottom-1/3 left-1/4 animate-float" style={{ animationDelay: '1s' }}>
-            <Heart className="w-6 h-6 text-indigo-300 opacity-45" />
+            <Heart className="w-6 h-6 text-green-600 opacity-45" />
           </div>
           
           <div className="absolute bottom-1/4 right-1/6 animate-float" style={{ animationDelay: '0.7s' }}>
-            <Sparkles className="w-5 h-5 text-pink-300 opacity-35" />
+            <Sparkles className="w-5 h-5 text-green-400 opacity-35" />
           </div>
         </div>
 
@@ -110,7 +110,7 @@ export default async function Home() {
             Porque todos merecemos cosas únicas.
           </p>
           <div className="animate-fade-in flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.6s' }}>
-            <Button asChild size="lg" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               <Link href="/coleccion">Explorar colección</Link>
             </Button>
           </div>

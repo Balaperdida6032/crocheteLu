@@ -62,7 +62,7 @@ export function ProductCard({
           <span className="text-xs font-semibold text-primary sm:text-sm whitespace-nowrap">{priceLabel}</span>
         </div>
         <Link
-          className="mt-auto inline-flex cursor-pointer items-center justify-center rounded-lg border-[1.58px] border-zinc-600 bg-zinc-950 px-4 py-2 text-xs font-medium text-slate-200 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-xl sm:px-5 sm:py-3 sm:text-sm"
+          className="mt-auto inline-flex cursor-pointer items-center justify-center rounded-lg border-[1.58px] border-primary bg-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-primary/90 sm:rounded-xl sm:px-5 sm:py-3 sm:text-sm"
           href={href}
         >
           Ver Detalle

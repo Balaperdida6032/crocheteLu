@@ -35,45 +35,45 @@ export const metadata: Metadata = {
 
 export default function PedidoPage() {
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-stone-50 overflow-hidden">
       {/* Elementos decorativos de fondo */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Patrones de crochet decorativos */}
         <div className="absolute top-10 left-10 animate-fade-in-slow">
-          <div className="w-16 h-16 border-4 border-pink-200 rounded-full opacity-60"></div>
-          <div className="w-12 h-12 border-4 border-purple-200 rounded-full absolute -top-2 -right-2 opacity-40"></div>
+          <div className="w-16 h-16 border-4 border-green-200 rounded-full opacity-60"></div>
+          <div className="w-12 h-12 border-4 border-amber-200 rounded-full absolute -top-2 -right-2 opacity-40"></div>
         </div>
         
         <div className="absolute top-32 right-20 animate-fade-in-slow" style={{ animationDelay: '0.5s' }}>
-          <div className="w-20 h-20 border-4 border-indigo-200 rounded-full opacity-50"></div>
-          <div className="w-8 h-8 border-4 border-pink-200 rounded-full absolute -bottom-2 -left-2 opacity-60"></div>
+          <div className="w-20 h-20 border-4 border-green-300 rounded-full opacity-50"></div>
+          <div className="w-8 h-8 border-4 border-amber-200 rounded-full absolute -bottom-2 -left-2 opacity-60"></div>
         </div>
         
         <div className="absolute bottom-20 left-16 animate-fade-in-slow" style={{ animationDelay: '1s' }}>
-          <div className="w-14 h-14 border-4 border-purple-200 rounded-full opacity-45"></div>
-          <div className="w-10 h-10 border-4 border-indigo-200 rounded-full absolute -top-1 -right-1 opacity-55"></div>
+          <div className="w-14 h-14 border-4 border-green-200 rounded-full opacity-45"></div>
+          <div className="w-10 h-10 border-4 border-amber-300 rounded-full absolute -top-1 -right-1 opacity-55"></div>
         </div>
         
         <div className="absolute bottom-32 right-12 animate-fade-in-slow" style={{ animationDelay: '1.5s' }}>
-          <div className="w-18 h-18 border-4 border-pink-200 rounded-full opacity-40"></div>
-          <div className="w-6 h-6 border-4 border-purple-200 rounded-full absolute -bottom-1 -right-1 opacity-65"></div>
+          <div className="w-18 h-18 border-4 border-green-300 rounded-full opacity-40"></div>
+          <div className="w-6 h-6 border-4 border-amber-200 rounded-full absolute -bottom-1 -right-1 opacity-65"></div>
         </div>
 
         {/* Iconos de crochet flotantes */}
         <div className="absolute top-1/4 left-1/4 animate-float">
-          <Circle className="w-8 h-8 text-pink-300 opacity-60" />
+          <Circle className="w-8 h-8 text-green-400 opacity-60" />
         </div>
         
         <div className="absolute top-1/3 right-1/3 animate-float" style={{ animationDelay: '0.8s' }}>
-          <Scissors className="w-6 h-6 text-purple-300 opacity-50" />
+          <Scissors className="w-6 h-6 text-green-500 opacity-50" />
         </div>
         
         <div className="absolute bottom-1/3 left-1/3 animate-float" style={{ animationDelay: '1.2s' }}>
-          <Heart className="w-7 h-7 text-indigo-300 opacity-55" />
+          <Heart className="w-7 h-7 text-green-600 opacity-55" />
         </div>
         
         <div className="absolute bottom-1/4 right-1/4 animate-float" style={{ animationDelay: '0.6s' }}>
-          <Circle className="w-5 h-5 text-pink-300 opacity-45" />
+          <Circle className="w-5 h-5 text-green-400 opacity-45" />
         </div>
       </div>
 
@@ -96,7 +96,7 @@ export default function PedidoPage() {
             <Button
               asChild
               size="lg"
-              className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-12 py-6 text-xl font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
             >
               <Link
                 href="https://wa.me/598091656595?text=Hola! Me interesa realizar un pedido personalizado de crochet. ¿Podrías ayudarme?"
