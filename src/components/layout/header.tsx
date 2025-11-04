@@ -50,10 +50,9 @@ export function Header({
   const avatarFallback = displayName.slice(0, 1).toUpperCase();
 
   const defaultLogo = (
-    <Link className="flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl" href="/">
+    <Link className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground sm:text-xl lg:text-2xl" href="/">
       <Image src="/images/logotipo.png" alt="Made ByLu" width={28} height={28} className="sm:w-8 sm:h-8" />
-      <span className="hidden xs:inline">Made ByLu</span>
-      <span className="xs:hidden">ByLu</span>
+      <span>Made ByLu</span>
     </Link>
   );
 
