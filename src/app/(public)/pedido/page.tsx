@@ -5,7 +5,7 @@ import { Heart, Scissors, Circle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Realizar Pedido Personalizado",
-  description: "¿Te encanta alguna pieza de nuestra colección? Contáctanos para realizar tu pedido personalizado de crochet. Tejemos cada pieza con amor y dedicación.",
+  description: "Contáctanos para realizar tu pedido personalizado de crochet. Tejemos cada pieza con amor y dedicación.",
   keywords: [
     "pedido personalizado crochet",
     "crochet a medida",
@@ -85,7 +85,7 @@ export default function PedidoPage() {
               Realizar Pedido
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              ¿Te encanta alguna pieza de nuestra colección? ¡Contáctanos para realizar tu pedido personalizado!
+              ¡Contáctanos para realizar tu pedido personalizado!
             </p>
             <p className="text-lg text-gray-500 max-w-xl mx-auto">
               Tejemos cada pieza con amor y dedicación, especialmente para ti.

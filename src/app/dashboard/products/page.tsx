@@ -60,7 +60,7 @@ export default async function ProductsDashboardPage({ searchParams }: { searchPa
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Productos</h1>
           <p className="text-sm text-muted-foreground">
-            Gestiona el catalogo de Crochetelu, crea nuevos articulos y administra su disponibilidad.
+            Gestiona el catalogo de made bylu, crea nuevos articulos y administra su disponibilidad.
           </p>
         </div>
         <Button asChild className="w-full sm:w-auto">
