@@ -32,6 +32,14 @@ const schema = z.object({
     .string()
     .min(1, "Price is required")
     .refine((value) => !Number.isNaN(Number(value)), "Price must be numeric"),
+  discount_percentage: z
+    .string()
+    .optional()
+    .refine((value) => {
+      if (!value || value === "") return true;
+      const num = Number(value);
+      return !Number.isNaN(num) && num >= 0 && num <= 100;
+    }, "Descuento debe ser entre 0 y 100"),
   active: z.boolean(),
   category_id: z.string().uuid().nullable(),
 });
@@ -58,6 +66,7 @@ interface ProductFormProps {
     title?: string;
     description?: string | null;
     price?: number;
+    discount_percentage?: number;
     active?: boolean;
     category_id?: string | null;
     images?: ExistingProductImage[];
@@ -105,6 +114,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
       title: defaultValues?.title ?? "",
       description: defaultValues?.description ?? "",
       price: defaultValues?.price ? String(defaultValues.price) : "",
+      discount_percentage: defaultValues?.discount_percentage ? String(defaultValues.discount_percentage) : "",
       active: defaultValues?.active ?? true,
       category_id: defaultValues?.category_id ?? null,
     },
@@ -140,6 +150,9 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
           title: values.title,
           description: values.description?.length ? values.description : null,
           price: Number(values.price),
+          discount_percentage: values.discount_percentage && values.discount_percentage !== "" 
+            ? Number(values.discount_percentage) 
+            : 0,
           active: values.active,
           category_id: values.category_id ?? null,
         };
@@ -293,7 +306,7 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
     <div className="space-y-8 px-4 sm:space-y-10 sm:px-0">
       <Form {...form}>
         <form className="space-y-6 sm:space-y-8" onSubmit={handleSubmit}>
-          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6">
             <FormField
               control={form.control}
               name="title"
@@ -305,17 +318,38 @@ export function ProductForm({ mode, categories, defaultValues }: ProductFormProp
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="price"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Precio (UYU)</FormLabel>
-                  <Input inputMode="decimal" placeholder="15000" {...field} />
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            
+            <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="price"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Precio (UYU)</FormLabel>
+                    <Input inputMode="decimal" placeholder="15000" {...field} />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="discount_percentage"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Descuento (%)</FormLabel>
+                    <Input 
+                      inputMode="decimal" 
+                      placeholder="0" 
+                      {...field} 
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Opcional: 0-100. El precio con descuento se mostrará en las cards.
+                    </p>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
           </div>
 
           <FormField

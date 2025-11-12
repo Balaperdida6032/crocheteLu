@@ -33,10 +33,11 @@ export async function middleware(request: NextRequest) {
   );
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
-  if (!session) {
+  if (error || !user) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("redirect", request.nextUrl.pathname);
@@ -44,7 +45,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // Verificar si el usuario es admin usando función centralizada
-  const isAdmin = isUserAdmin(session.user);
+  const isAdmin = isUserAdmin(user);
 
   if (!isAdmin) {
     return NextResponse.redirect(new URL("/", request.url));

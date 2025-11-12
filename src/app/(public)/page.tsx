@@ -13,25 +13,26 @@ export default async function Home() {
   } = await supabase
     .from("products")
     .select(
-      `id, title, price, created_at,
+      `id, title, price, discount_percentage, created_at,
       category:categories(name),
       images:product_images(url, is_cover, sort_order)`
     )
     .eq("active", true)
     .order("created_at", { ascending: false })
+    .order("sort_order", { ascending: true, referencedTable: "product_images" })
     .limit(3);
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const featuredLikedIds = new Set<string>();
 
-  if (session) {
+  if (user) {
     const { data: likedRows } = await supabase
       .from("product_likes")
       .select("product_id")
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .in(
         "product_id",
         (featuredProducts ?? []).map((product) => product.id)
@@ -139,6 +140,7 @@ export default async function Home() {
                   href={`/coleccion/${product.id}`}
                   imageUrl={cover?.url ?? null}
                   price={product.price ?? null}
+                  discountPercentage={product.discount_percentage ?? 0}
                   title={product.title}
                   isLiked={featuredLikedIds.has(product.id)}
                   likeRedirectTo="/"

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 const navItems: HeaderNavItem[] = [
   { href: "/dashboard", label: "Resumen" },
   { href: "/dashboard/products", label: "Productos" },
+  { href: "/dashboard/categories", label: "Categorías" },
 ];
 
 const signOut = async () => {
@@ -20,10 +21,8 @@ const signOut = async () => {
 export async function DashboardHeader() {
   const supabase = await createServerSupabaseClient();
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  const user = session?.user;
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const customLogo = (
     <Link

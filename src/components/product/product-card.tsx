@@ -14,6 +14,7 @@ export interface ProductCardProps {
   title: string;
   href: string;
   price?: number | null;
+  discountPercentage?: number;
   category?: string | null;
   imageUrl?: string | null;
   isLiked?: boolean;
@@ -25,17 +26,26 @@ export function ProductCard({
   title,
   href,
   price,
+  discountPercentage = 0,
   category,
   imageUrl,
   isLiked = false,
   likeRedirectTo = href,
 }: ProductCardProps) {
   const hasImage = Boolean(imageUrl);
-  const priceLabel = price !== null && price !== undefined ? priceFormatter.format(price) : "Consultar";
+  const hasDiscount = discountPercentage > 0;
+  
+  const originalPrice = price !== null && price !== undefined ? price : null;
+  const discountedPrice = originalPrice && hasDiscount 
+    ? originalPrice * (1 - discountPercentage / 100) 
+    : originalPrice;
+  
+  const priceLabel = discountedPrice !== null ? priceFormatter.format(discountedPrice) : "Consultar";
+  const originalPriceLabel = originalPrice !== null ? priceFormatter.format(originalPrice) : null;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card/60 p-3 shadow transition-shadow hover:shadow-lg sm:rounded-[28px] sm:p-4">
-      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-muted sm:h-40 sm:rounded-3xl">
+      <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-muted sm:h-64 sm:rounded-3xl">
         {hasImage ? (
           <Image alt={title} fill className="object-cover transition-transform group-hover:scale-[1.02]" src={imageUrl!} />
         ) : (
@@ -59,7 +69,27 @@ export function ProductCard({
               </Badge>
             ) : null}
           </div>
-          <span className="text-xs font-semibold text-primary sm:text-sm whitespace-nowrap">{priceLabel}</span>
+          <div className="flex flex-col items-end gap-1">
+            {hasDiscount && originalPriceLabel ? (
+              <>
+                <span className="text-[10px] font-medium text-muted-foreground line-through sm:text-xs">
+                  {originalPriceLabel}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <Badge variant="destructive" className="px-1.5 py-0.5 text-[10px] font-bold sm:text-xs">
+                    -{discountPercentage}%
+                  </Badge>
+                  <span className="text-sm font-bold text-primary sm:text-base whitespace-nowrap">
+                    {priceLabel}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <span className="text-xs font-semibold text-primary sm:text-sm whitespace-nowrap">
+                {priceLabel}
+              </span>
+            )}
+          </div>
         </div>
         <Link
           className="mt-auto inline-flex cursor-pointer items-center justify-center rounded-lg border-[1.58px] border-primary bg-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-primary/90 sm:rounded-xl sm:px-5 sm:py-3 sm:text-sm"

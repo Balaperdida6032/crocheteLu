@@ -22,10 +22,11 @@ const currencyFormatter = new Intl.NumberFormat("es-AR", {
   currency: "ARS",
 });
 
-type SearchParams = { page?: string };
+type SearchParams = Promise<{ page?: string }>;
 
 export default async function ProductsDashboardPage({ searchParams }: { searchParams: SearchParams }) {
-  const page = Math.max(1, Number(searchParams?.page ?? "1"));
+  const params = await searchParams;
+  const page = Math.max(1, Number(params?.page ?? "1"));
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
@@ -36,7 +37,7 @@ export default async function ProductsDashboardPage({ searchParams }: { searchPa
     supabase
       .from("products")
       .select(
-        `id, title, price, active, created_at, category:categories(name), images:product_images(url, is_cover, sort_order)`,
+        `id, title, price, discount_percentage, active, created_at, category:categories(name), images:product_images(url, is_cover, sort_order)`,
       )
       .order("created_at", { ascending: false })
       .order("sort_order", { ascending: true, foreignTable: "product_images" })

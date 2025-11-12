@@ -1,25 +1,12 @@
-import { redirect } from "next/navigation";
-
 import { AnalyticsChart } from "@/components/dashboard/analytics-chart";
-import { isUserAdmin } from "@/lib/utils";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+// El middleware ya maneja la autenticación y verificación de admin
 export default async function DashboardPage() {
   const supabase = await createServerSupabaseClient();
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (!session) {
-    redirect("/login?redirect=/dashboard");
-  }
-
-  // Verificar si el usuario es admin usando función centralizada
-  const isAdmin = isUserAdmin(session.user);
-
-  if (!isAdmin) {
-    redirect("/");
-  }
+    data: { user },
+  } = await supabase.auth.getUser();
 
   return (
     <div className="space-y-8">
@@ -27,7 +14,7 @@ export default async function DashboardPage() {
         <p className="text-sm text-muted-foreground">Bienvenido</p>
         <h1 className="text-4xl font-semibold tracking-tight">Panel admin</h1>
         <p className="text-sm text-muted-foreground">
-          Usuario activo: {session.user.email}
+          Usuario activo: {user?.email ?? "Usuario"}
         </p>
       </header>
 
