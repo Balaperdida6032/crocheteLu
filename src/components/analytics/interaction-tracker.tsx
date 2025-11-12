@@ -17,9 +17,9 @@ interface InteractionData {
 
 export function InteractionTracker() {
   useEffect(() => {
-    const trackInteraction = async (eventData: InteractionData) => {
+    const trackInteraction = async (_eventData: InteractionData) => {
       try {
-        const supabase = createClientSupabase();
+        // const supabase = createClientSupabase();
         
         // Temporalmente comentado hasta que se configure la tabla en Supabase
         // const { error } = await supabase

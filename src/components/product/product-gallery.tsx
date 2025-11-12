@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { ProductLikeButton } from "@/components/product/product-like-button";
 
@@ -50,13 +51,46 @@ export function ProductGallery({
     setIsLightboxOpen(true);
   };
 
+  const goToPrevious = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
+  };
+
+  const goToNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
+  };
+
   return (
     <div className="space-y-6">
       <div
-        className="relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-3xl border border-border bg-muted"
+        className="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-3xl border border-border bg-muted"
         onClick={() => openLightbox(selectedIndex)}
       >
         <Image alt="Imagen del producto" fill className="object-cover" src={selectedImage.url} />
+        
+        {/* Botones de navegación */}
+        {gallery.length > 1 && (
+          <>
+            <button
+              onClick={goToPrevious}
+              className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-all hover:bg-black/80 hover:scale-110 sm:left-4 sm:h-12 sm:w-12"
+              type="button"
+              aria-label="Imagen anterior"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+            <button
+              onClick={goToNext}
+              className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-all hover:bg-black/80 hover:scale-110 sm:right-4 sm:h-12 sm:w-12"
+              type="button"
+              aria-label="Imagen siguiente"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          </>
+        )}
+        
         <ProductLikeButton
           initialLiked={initialLiked}
           productId={productId}

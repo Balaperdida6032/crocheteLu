@@ -4,13 +4,12 @@ import { revalidatePath } from "next/cache";
 import { requireAdminSession } from "@/lib/auth";
 import { createRouteSupabaseClient } from "@/lib/supabase/route";
 
-export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const check = await requireAdminSession();
   if (check.response) {
     return check.response;
   }
-
-  const { id } = params;
 
   const supabase = await createRouteSupabaseClient();
   
