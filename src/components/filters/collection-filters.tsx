@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-type CategoryOption = { id: string; name: string; type?: string };
+type CategoryOption = { id: string; name: string; type?: string | null };
 type OrderOption = "recientes" | "precio-asc" | "precio-desc";
 
-interface SearchParams {
+interface SearchParamsType {
   page?: string;
   categoria?: string;
   activo?: string;
@@ -38,7 +38,7 @@ export function CollectionFilters({
   const [isOpen, setIsOpen] = useState(false);
 
   // Build URL function - ahora en el cliente
-  const buildUrl = (next: Partial<SearchParams>) => {
+  const buildUrl = (next: Partial<SearchParamsType>) => {
     const params = new URLSearchParams();
     const finalPage = next.page ?? String(currentPage);
     const finalCategoria = next.categoria ?? categoryFilter;

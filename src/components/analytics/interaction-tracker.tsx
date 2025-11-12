@@ -1,28 +1,30 @@
 "use client";
 
 import { useEffect } from "react";
-import { createClientSupabase } from "@/lib/supabase/client";
+// import { createClientSupabase } from "@/lib/supabase/client";
 
-interface InteractionData {
-  event_type: string;
-  element_type?: string;
-  element_id?: string;
-  element_text?: string;
-  page_url: string;
-  timestamp: string;
-  session_id?: string;
-  user_id?: string;
-  metadata?: Record<string, unknown>;
-}
+// interface InteractionData {
+//   event_type: string;
+//   element_type?: string;
+//   element_id?: string;
+//   element_text?: string;
+//   page_url: string;
+//   timestamp: string;
+//   session_id?: string;
+//   user_id?: string;
+//   metadata?: Record<string, unknown>;
+// }
 
 export function InteractionTracker() {
   useEffect(() => {
-    const trackInteraction = async (_eventData: InteractionData) => {
+    // Temporalmente deshabilitado
+    /*
+    const trackInteraction = async () => {
       try {
         // const supabase = createClientSupabase();
         
         // Temporalmente comentado hasta que se configure la tabla en Supabase
-        // const { error } = await supabase
+        // const { error} = await supabase
         //   .from('user_interactions')
         //   .insert([eventData]);
 
@@ -33,7 +35,9 @@ export function InteractionTracker() {
         console.error('Error in interaction tracking:', error);
       }
     };
+    */
 
+    /*
     // Track clicks on important elements
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
@@ -58,7 +62,9 @@ export function InteractionTracker() {
         });
       }
     };
+    */
 
+    /*
     // Track form submissions
     const handleSubmit = (event: SubmitEvent) => {
       const target = event.target as HTMLFormElement;
@@ -77,7 +83,9 @@ export function InteractionTracker() {
         }
       });
     };
+    */
 
+    /*
     // Track scroll depth
     let maxScrollDepth = 0;
     const handleScroll = () => {
@@ -102,7 +110,9 @@ export function InteractionTracker() {
         }
       }
     };
+    */
 
+    /*
     // Track time on page
     const startTime = Date.now();
     const trackTimeOnPage = () => {
@@ -119,7 +129,9 @@ export function InteractionTracker() {
         }
       });
     };
+    */
 
+    /*
     // Add event listeners
     document.addEventListener('click', handleClick);
     document.addEventListener('submit', handleSubmit);
@@ -137,6 +149,7 @@ export function InteractionTracker() {
       window.removeEventListener('beforeunload', trackTimeOnPage);
       window.removeEventListener('pagehide', trackTimeOnPage);
     };
+    */
   }, []);
 
   return null; // This component doesn't render anything

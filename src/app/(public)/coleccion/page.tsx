@@ -40,13 +40,15 @@ const ITEMS_PER_PAGE = 12;
 
 type OrderOption = "recientes" | "precio-asc" | "precio-desc";
 
-type SearchParams = Promise<{
+type SearchParamsType = {
   page?: string;
   categoria?: string;
   activo?: string;
   orden?: OrderOption;
   busqueda?: string;
-}>;
+};
+
+type SearchParams = Promise<SearchParamsType>;
 
 export default async function ColeccionPage({
   searchParams,
@@ -109,7 +111,7 @@ export default async function ColeccionPage({
 
   const likedProductIds = new Set<string>();
 
-  if (user && products?.length) {
+  if (user && products && products.length > 0) {
     const { data: likedRows } = await supabase
       .from("product_likes")
       .select("product_id")
@@ -128,7 +130,7 @@ export default async function ColeccionPage({
 
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / ITEMS_PER_PAGE));
 
-  const buildUrl = (next: Partial<SearchParams>) => {
+  const buildUrl = (next: Partial<SearchParamsType>) => {
     const params = new URLSearchParams();
     const finalPage = next.page ?? String(page);
     const finalCategoria = next.categoria ?? categoryFilter;
@@ -225,7 +227,7 @@ function Pagination({
 }: {
   currentPage: number;
   totalPages: number;
-  buildUrl: (next: Partial<SearchParams>) => string;
+  buildUrl: (next: Partial<SearchParamsType>) => string;
 }) {
   if (totalPages <= 1) return null;
 

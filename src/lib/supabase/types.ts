@@ -32,16 +32,19 @@ export type Database = {
           id: string;
           name: string;
           slug: string;
+          type: string | null;
         };
         Insert: {
           id?: string;
           name: string;
           slug: string;
+          type?: string | null;
         };
         Update: {
           id?: string;
           name?: string;
           slug?: string;
+          type?: string | null;
         };
         Relationships: [];
       };
@@ -51,6 +54,7 @@ export type Database = {
           title: string;
           description: string | null;
           price: number;
+          discount_percentage: number | null;
           active: boolean;
           category_id: string | null;
           created_at: string;
@@ -61,6 +65,7 @@ export type Database = {
           title: string;
           description?: string | null;
           price: number;
+          discount_percentage?: number | null;
           active?: boolean;
           category_id?: string | null;
           created_at?: string;
@@ -71,6 +76,7 @@ export type Database = {
           title?: string;
           description?: string | null;
           price?: number;
+          discount_percentage?: number | null;
           active?: boolean;
           category_id?: string | null;
           created_at?: string;
